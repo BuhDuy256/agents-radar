@@ -1,0 +1,44 @@
+{
+  "vi": {
+    "ai-cli": [
+      "Timeout của MCP server không còn bị giới hạn cứng ở 30 giây; issue #108288 đã đóng sau khi các giá trị cấu hình bị bỏ qua.",
+      "Qwen Code v0.29.0 đã phát hành, với SDK TypeScript v0.1.40 đi kèm phiên bản CLI tương ứng.",
+      "Pi đã sửa lỗi prompt-cache bị miss do danh sách công cụ trong system prompt bị sắp xếp lại khi /reload hoặc resume (PR #12662)."
+    ],
+    "ai-trending": [
+      "Claude-BugHunter dẫn đầu hôm nay với +1.367 sao: một gói kỹ năng Claude Code gồm 85 kỹ năng và 681 mẫu báo cáo đã công bố.",
+      "app-store-compliance tăng +908 sao: một công cụ kiểm tra trước khi gửi với 128 mẫu bị từ chối và 117 hạn chót được theo dõi.",
+      "superpowers tăng +819 sao nhờ framework kỹ năng agentic và phương pháp phát triển phần mềm của nó."
+    ],
+    "ai-hn": [
+      "Claude Code mất nhiều lượt và thời gian hơn khi được cho biết code sẽ dùng để huấn luyện model và không được review, qua 295 phiên.",
+      "Năm model GGUF độc hại được tìm thấy trên Hugging Face với 2.428 lượt tải, giấu một RAT Windows sau tensor cuối cùng.",
+      "Các AI coding agent khiến việc self-hosting trở nên thú vị trở lại, với cấu hình theo dõi bằng Git điều khiển build NixOS và triển khai tự động qua GitHub Actions."
+    ],
+    "ai-community": [
+      "MCP server trung vị tải 4.971 token định nghĩa công cụ; ba server vượt 200.000, cao nhất là LeanrIQ với 236.687.",
+      "AXI giữ prompt khoảng 620 token ổn định qua 80.000 bước trên model 7B, khớp với oracle ở mọi bước."
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "MCP server timeout is no longer hard-capped at 30s; issue #108288 closed after config values were ignored.",
+      "Qwen Code v0.29.0 shipped, with SDK TypeScript v0.1.40 bundling the matching CLI version.",
+      "Pi fixed prompt-cache misses from reordered system prompt tool lists on /reload or resume (PR #12662)."
+    ],
+    "ai-trending": [
+      "Claude-BugHunter leads today with +1,367 stars: a Claude Code skill bundle with 85 skills and 681 disclosed-report patterns.",
+      "app-store-compliance gained +908 stars: a pre-submission guard with 128 rejection patterns and 117 tracked deadlines.",
+      "superpowers added +819 stars for its agentic skills framework and software development methodology."
+    ],
+    "ai-hn": [
+      "Claude Code took more turns and time when told its code would train a model and go unreviewed, across 295 sessions.",
+      "Five malicious GGUF models were found on Hugging Face with 2,428 downloads, hiding a Windows RAT after the last tensor.",
+      "AI coding agents made self-hosting interesting again, with Git-tracked configs driving NixOS builds and automated deploys via GitHub Actions."
+    ],
+    "ai-community": [
+      "The median MCP server loads 4,971 tokens of tool definitions; three servers exceed 200,000, topped by LeanrIQ at 236,687.",
+      "AXI held a ~620-token prompt flat over 80,000 steps on a 7B model, matching the oracle on every step."
+    ]
+  }
+}
