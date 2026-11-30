@@ -1,0 +1,52 @@
+{
+  "vi": {
+    "ai-cli": [
+      "OpenCode v2.4.3 bổ sung Tự động hóa Máy tính để xem, tạm dừng, tiếp tục và xóa các tự động hóa theo lịch và theo sự kiện trên các máy chủ.",
+      "Quyền Bypass của Claude Code vẫn nhắc mcp__ccd_session__start_session kể từ 2026-10-20, yêu cầu hai lần phê duyệt cho own_initiative.",
+      "Qwen Code v0.29.1 đã phát hành với tính năng chọn tham gia Hosted Harness work-poll session claiming, mặc định tắt."
+    ],
+    "ai-trending": [
+      "obra/superpowers, một khung kỹ năng tác nhân và phương pháp phát triển phần mềm, đạt 826 sao hôm nay.",
+      "mjmirza/app-store-compliance cung cấp lớp bảo vệ trước khi gửi bao gồm 128 mẫu từ chối của App Store và Google Play, đạt 715 sao.",
+      "HKUDS/CLI-Anything biến phần mềm thành tác nhân gốc qua trung tâm CLI, đạt 622 sao hôm nay."
+    ],
+    "ai-web": [
+      "Anthropic đã công bố hướng dẫn về việc viết các công cụ MCP hiệu quả cho tác nhân AI, bao gồm tạo mẫu, đánh giá và tối ưu hóa Claude Code."
+    ],
+    "ai-hn": [
+      "Anthropic được cho là đã đạt bước đột phá lớn trong phân tích mật mã lý thuyết, trình bày tại MIT CSAIL ngày 17 tháng 11, chưa được xác minh.",
+      "Năm mô hình GGUF độc hại trên Hugging Face đã được tải xuống 2.428 lần, thêm RAT Windows hoặc chỉ thị hệ thống giả.",
+      "DeepCrossAttention của Google đạt chất lượng transformer tiêu chuẩn trong số bước huấn luyện ít hơn tới 5 lần, chỉ thêm dưới 0,2% kích thước mô hình."
+    ],
+    "ai-community": [
+      "Athena v1.4.0 kiểm tra các điểm gọi trên 14 ngôn ngữ và xác minh chỉnh sửa AI bằng trình biên dịch thật, báo cáo 0 chỉnh sửa sai qua 94 commit.",
+      "Bản demo WebMCP tối giản đăng ký bốn công cụ trên document.modelContext trong khoảng 95 dòng, và một tác nhân gọi chúng đúng trong 20 trên 20 cuộc trò chuyện.",
+      "Hóa đơn token của Browser MCP phụ thuộc vào lần đọc toàn trang cuối cùng, không phải ảnh chụp: ba lần đọc trang pilotfish tốn 20.470 trong tổng 36.384 token."
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "OpenCode v2.4.3 adds Desktop Automations to view, pause, resume, and delete scheduled and event-driven automations across servers.",
+      "Claude Code Bypass permissions still prompts for mcp__ccd_session__start_session since 2026-10-20, requiring two approvals for own_initiative.",
+      "Qwen Code v0.29.1 released with opt-in Hosted Harness work-poll session claiming, off by default."
+    ],
+    "ai-trending": [
+      "obra/superpowers, an agentic skills framework and software development methodology, gained 826 stars today.",
+      "mjmirza/app-store-compliance ships a pre-submission guard covering 128 App Store and Google Play rejection patterns, gaining 715 stars.",
+      "HKUDS/CLI-Anything makes software agent-native through a CLI hub, gaining 622 stars today."
+    ],
+    "ai-web": [
+      "Anthropic published guidance on writing effective MCP tools for AI agents, covering prototyping, evaluation, and Claude Code optimization."
+    ],
+    "ai-hn": [
+      "Anthropic is said to have reached a major breakthrough in theoretical cryptanalysis, presented at MIT CSAIL on November 17, unverified.",
+      "Five malicious GGUF models on Hugging Face were downloaded 2,428 times, appending a Windows RAT or fake system directives.",
+      "Google's DeepCrossAttention reaches standard-transformer quality in up to 5x fewer training steps, adding under 0.2% model size."
+    ],
+    "ai-community": [
+      "Athena v1.4.0 checks call sites across 14 languages and verifies AI edits with real compilers, reporting 0 wrong edits across 94 commits.",
+      "A minimal WebMCP demo registers four tools on document.modelContext in about 95 lines, and an agent called them correctly in 20 of 20 conversations.",
+      "Browser MCP token bills depend on the final whole-page read, not the snapshot: three pilotfish page reads cost 20,470 of its 36,384 total tokens."
+    ]
+  }
+}
