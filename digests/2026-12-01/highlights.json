@@ -1,0 +1,54 @@
+{
+  "vi": {
+    "ai-cli": [
+      "Claude Code /code-review giờ đọc REVIEW.md từ thư mục gốc nhánh mặc định, khớp với quy tắc review của GitHub",
+      "PR #30415 do Gemini CLI đề xuất sẽ giới hạn thời gian google_web_search và dừng thử lại khi bị hủy",
+      "Qwen Code v0.29.1-nightly.20261201 định tuyến truy vấn bản ghi cũ qua proxy, gương và bộ nhớ đệm đã xác minh"
+    ],
+    "ai-trending": [
+      "elementalsouls/Claude-BugHunter thêm gói kỹ năng săn lỗi cho Claude Code với 85 kỹ năng và 681 mẫu báo cáo đã công bố",
+      "cathrynlavery/diagram-design thêm thiết kế sơ đồ biên tập với 52 loại sơ đồ HTML/SVG cho tác nhân lập trình",
+      "google-labs-code/stitch-skills phát hành Agent Skills cho máy chủ Stitch MCP tương thích với Claude Code, Gemini CLI, Cursor"
+    ],
+    "ai-web": [
+      "Gói nhóm Claude giờ hiển thị 20 USD/chỗ/tháng + thuế, thanh toán hằng năm, tối thiểu 20 chỗ",
+      "Không có thay đổi sản phẩm, mô hình hay API nào hôm nay; các mục của Anthropic chỉ là báo cáo nghiên cứu"
+    ],
+    "ai-hn": [
+      "Tiêu đề bài báo phân tích mật mã của Anthropic bị rò rỉ, hé lộ kết quả lattice quan trọng mà các nhà nghiên cứu gọi là rất đáng kể",
+      "Claude Mythos 5.2 đến AWS GovCloud cho chuyên gia phòng thủ mạng khu vực công Hoa Kỳ đã xác minh qua Bedrock",
+      "Hetzner ra mắt API suy luận tương thích OpenAI và Anthropic, lưu trữ tại EU, không lưu dữ liệu"
+    ],
+    "ai-community": [
+      "Tiện ích ReptClip cho VS Code gom tệp dự án cho mọi chatbot và áp dụng trả lời bằng một nút Execute",
+      "Quy trình thay quyết định LLM bằng mô hình quyết định có kiểu, giảm chi phí 100 lần và thời gian 27% trong luồng nhà cung cấp",
+      "TokenEconomizer báo cáo chi phí trung bình giảm 18,4% đến 30,9% trên 277 tác vụ SWE-Bench"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code /code-review now reads REVIEW.md from the default branch root, matching GitHub review rules",
+      "Gemini CLI proposed PR #30415 would time-limit google_web_search and stop retries on abort",
+      "Qwen Code v0.29.1-nightly.20261201 routes legacy transcript fetches through proxy, mirror and verified cache"
+    ],
+    "ai-trending": [
+      "elementalsouls/Claude-BugHunter adds a Claude Code bug-hunting skill bundle with 85 skills and 681 disclosed-report patterns",
+      "cathrynlavery/diagram-design adds editorial diagram design with 52 HTML/SVG diagram types for coding agents",
+      "google-labs-code/stitch-skills publishes Agent Skills for the Stitch MCP server compatible with Claude Code, Gemini CLI, Cursor"
+    ],
+    "ai-web": [
+      "Claude team plans now show US$20/seat/month + tax, billed annually, 20-seat minimum",
+      "No product, model or API changes shipped today; Anthropic items are research reports only"
+    ],
+    "ai-hn": [
+      "Anthropic cryptanalysis paper title leaks, teasing a significant lattice result researchers call very significant",
+      "Claude Mythos 5.2 reaches AWS GovCloud for verified US public sector cyber defenders via Bedrock",
+      "Hetzner launches an EU-hosted OpenAI- and Anthropic-compatible inference API with zero data retention"
+    ],
+    "ai-community": [
+      "ReptClip VS Code extension bundles project files for any chatbot and applies the reply via one Execute button",
+      "Workflow replaced LLM decisions with a typed decision model, cutting cost 100x and time 27% in a supplier flow",
+      "TokenEconomizer reports 18.4% to 30.9% lower mean cost on 277 SWE-Bench tasks"
+    ]
+  }
+}
