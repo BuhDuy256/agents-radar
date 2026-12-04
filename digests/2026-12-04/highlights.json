@@ -1,0 +1,44 @@
+{
+  "vi": {
+    "ai-cli": [
+      "Claude Code v2.1.336 bổ sung hook do doanh nghiệp quản lý và dòng trạng thái, có thể ghi đè cấu hình hook cục bộ của bạn.",
+      "Codex phát hành mười bản rust-v0.0.175.0-alpha trong 24 giờ, không kèm nội dung changelog.",
+      "Tìm kiếm web của Gemini CLI nay có giới hạn thời gian và ngừng thử lại khi yêu cầu bị hủy."
+    ],
+    "ai-trending": [
+      "Claude-BugHunter bổ sung 85 kỹ năng Claude Code và 681 mẫu báo cáo đã công bố để săn lỗi.",
+      "google-labs-code/stitch-skills cung cấp Agent Skills cho Stitch MCP, tải được trong Antigravity, Gemini CLI, Claude Code hoặc Cursor."
+    ],
+    "ai-web": [
+      "MiniMax phát hành M4 trọng số mở: 2,74T tham số, 66B hoạt động, ngữ cảnh 1M token, trọng số sắp có.",
+      "DeepMind dùng đội agent Gemini 4 để giảm chi phí mạch lượng tử, với Lean chứng minh từng kết quả.",
+      "Nguyên mẫu Truss của Bret Taylor hướng tới phần mềm do agent viết, được xác minh hình thức qua chứng minh hợp đồng tuân thủ."
+    ],
+    "ai-community": [
+      "Một ghi chú ký ức cũ không đánh lừa được Claude: cả 30 lần chạy đều đọc mã thay vì áp dụng quy tắc lỗi thời.",
+      "Một máy chủ MCP bọc công cụ tính thuế chính thức của Brazil để agent tính CBS, IBS và IS thay vì đoán thuế suất.",
+      "MCP cho agent danh bạ chứ không phải quyền, theo bài viết về lỗ hổng ủy quyền sau lược đồ công cụ."
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.336 adds enterprise-managed hooks and status line, which can override your local hook config.",
+      "Codex ships ten rust-v0.175.0-alpha releases in 24h, with no changelog text included.",
+      "Gemini CLI web search now has a time limit and stops retrying when a request aborts."
+    ],
+    "ai-trending": [
+      "Claude-BugHunter added 85 Claude Code skills and 681 disclosed-report patterns for bug hunting.",
+      "google-labs-code/stitch-skills ships Agent Skills for Stitch MCP that load in Antigravity, Gemini CLI, Claude Code, or Cursor."
+    ],
+    "ai-web": [
+      "MiniMax released open-weight M4: 2.74T parameters, 66B active, 1M-token context, weights coming soon.",
+      "DeepMind used Gemini 4 agent teams to cut quantum circuit costs, with Lean proving each result.",
+      "Bret Taylor's Truss prototype targets formally verified, agent-written software through contract proof of conformance."
+    ],
+    "ai-community": [
+      "A stale memory note failed to fool Claude: all 30 runs read the code instead of applying the outdated rule.",
+      "An MCP server wraps Brazil's official tax calculator so agents compute CBS, IBS and IS instead of guessing rates.",
+      "MCP gives agents a phone book, not permission, per a post showing authorization gaps behind tool schemas."
+    ]
+  }
+}
