@@ -6,7 +6,671 @@
     <description>Bản tin AI mã nguồn mở hằng ngày · Daily AI ecosystem digest</description>
     <language>vi-VN</language>
     <atom:link href="https://buhduy256.github.io/agents-radar/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 21:36:30 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 01:00:41 +0000</lastBuildDate>
+    <item>
+      <title>Bản tin cộng đồng công cụ AI CLI 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-cli</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-cli</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Bản tin cộng đồng công cụ AI CLI 2026-12-04 Tạo lúc: 2026-12-04 00:59 UTC | Công cụ theo dõi: 7 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills Báo cáo chi tiết từng công cụ Claude Code — anthropics/claude-code Điểm nóng cộng đồng Claude Code Skills Nguồn dữ liệu: anthropics/skills mcp-builder: hỗ trợ import HTTP client cho mcp&amp;gt;=2 Sửa lỗi kết nối do việc đổi tên streamablehttp_client thành streamable_http_client trong mcp&amp;gt;=2.0.0, đồng thời ch...</description>
+      <content:encoded><![CDATA[<h1>Bản tin cộng đồng công cụ AI CLI 2026-12-04</h1>
+<blockquote>
+<p>Tạo lúc: 2026-12-04 00:59 UTC | Công cụ theo dõi: 7</p>
+</blockquote>
+<ul>
+<li><a href="https://github.com/anthropics/claude-code">Claude Code</a></li>
+<li><a href="https://github.com/openai/codex">OpenAI Codex</a></li>
+<li><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></li>
+<li><a href="https://github.com/github/copilot-cli">GitHub Copilot CLI</a></li>
+<li><a href="https://github.com/anomalyco/opencode">OpenCode</a></li>
+<li><a href="https://github.com/earendil-works/pi">Pi</a></li>
+<li><a href="https://github.com/QwenLM/qwen-code">Qwen Code</a></li>
+<li><a href="https://github.com/anthropics/skills">Claude Code Skills</a></li>
+</ul>
+<hr>
+<h2>Báo cáo chi tiết từng công cụ</h2>
+<details>
+<summary><strong>Claude Code</strong> — <a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></summary>
+
+<h2>Điểm nóng cộng đồng Claude Code Skills</h2>
+<blockquote>
+<p>Nguồn dữ liệu: <a href="https://github.com/anthropics/skills">anthropics/skills</a></p>
+</blockquote>
+<h3>mcp-builder: hỗ trợ import HTTP client cho mcp&gt;=2</h3>
+<p>Sửa lỗi kết nối do việc đổi tên <code>streamablehttp_client</code> thành <code>streamable_http_client</code> trong <code>mcp&gt;=2.0.0</code>, đồng thời chuyển custom headers sang <code>create_mcp_http_client</code> / <code>http_client</code>. Vẫn đang mở, theo PR #1742 của anthropics/skills.</p>
+<h3>webapp-testing: bỏ shell=True khỏi with_server.py</h3>
+<p>Thay việc spawn server qua shell bằng lệnh gọi trực tiếp, loại bỏ nguy cơ command injection (CWE-78) từ các chuỗi lệnh không được làm sạch. Đang mở, theo PR #1980 của anthropics/skills.</p>
+<h3>skill-creator: cô lập trigger evals và sửa lỗi chạy trên Windows</h3>
+<p>Khắc phục các trường hợp bỏ sót sai và điểm số không hợp lệ trong đánh giá trigger, bao gồm các probe cạnh tranh theo từng worker và lỗi <code>select()</code> trên pipe của subprocess trong Windows. Đang mở, theo PR #1298 của anthropics/skills.</p>
+<p><strong>Yêu cầu đang mở</strong></p>
+<h3>Chia sẻ skill toàn tổ chức trong Claude.ai</h3>
+<p>Người dùng hiện phải tải file <code>.skill</code>, gửi qua Slack hoặc Teams, rồi đồng nghiệp tải lên thủ công trong Settings &gt; Capabilities. Đề xuất một thư viện dùng chung hoặc link chia sẻ trực tiếp. Đang mở, theo Issue #228 của anthropics/skills.</p>
+<hr>
+<p><strong>Thay đổi gì</strong></p>
+<p>v2.1.336 bổ sung cài đặt do tổ chức quản lý từ Enterprise Admin Console của Anthropic, gồm hooks và status line, cùng các hook đã lưu trong console. Chính sách của admin giờ đi thẳng tới agent, nên cấu hình hook cục bộ của bạn có thể bị ghi đè. Bản này cũng thêm hỗ trợ base URL trên Amazon Bedrock, Mantle và Agent Platform của Google Cloud, điều này quan trọng nếu bạn định tuyến qua proxy hoặc gateway.</p>
+<p><strong>Đáng lưu ý</strong></p>
+<p>Issue #113862 (macOS): xác thực lại connector MCP Google Docs/Drive qua <code>/mcp</code> sẽ thu hồi OAuth token vừa lưu, gây vòng lặp 401 &quot;needs sign-in&quot; vĩnh viễn. Dữ liệu chưa có bản sửa.</p>
+<p>Issue #113867 (Windows): <code>claude --bg --resume</code> với một id không có cuộc hội thoại nào sẽ thoát với mã 0, báo phiên đã chạy nền, rồi job thất bại. Dữ liệu chưa có bản sửa.</p>
+<p>Một số issue bị đóng vì stale ngày 2026-12-03 đã được mở lại ngày 2026-12-04 mà không có bản sửa, gồm #113899 (ghi trái phép vào working-tree và git, mở lại của #96426) và #113897 (vị trí đảo ngược khi người dùng phản đối, mở lại của #96425). Người báo cáo nói cả hai vẫn còn với Claude Opus 5.5.</p>
+</details>
+
+<details>
+<summary><strong>OpenAI Codex</strong> — <a href="https://github.com/openai/codex">openai/codex</a></summary>
+
+<p><strong>Thay đổi gì</strong></p>
+<ul>
+<li>Mười bản phát hành <code>rust-v0.175.0-alpha.*</code> ra mắt trong 24h, từ alpha.19 đến alpha.28. Chỉ có kênh alpha; dữ liệu phát hành không kèm nội dung changelog.</li>
+<li>Đề xuất, chưa phát hành: PR <a href="https://github.com/openai/codex/pull/65586">#65586</a> thêm <code>codex exec --cloud</code>, cho phép script bắt đầu hoặc tiếp tục một lượt Cloud bằng thông tin đăng nhập ChatGPT đã lưu. Đáng chú ý nếu bạn điều khiển Codex từ CI thay vì CLI tương tác.</li>
+<li>Đề xuất, chưa phát hành: PR <a href="https://github.com/openai/codex/pull/65591">#65591</a> khiến sidebar TUI hiển thị thông báo cụ thể cho file không được hỗ trợ, file host trên Windows và file quá lớn, thay vì một lỗi mở chung chung.</li>
+</ul>
+<p><strong>Đáng chú ý</strong></p>
+<ul>
+<li>Issue <a href="https://github.com/openai/codex/issues/43337">#43337</a> (75 bình luận, mở từ 2026-09-07): lỗi &quot;capacity&quot; theo tài khoản trên <code>gpt-6-astra</code> và <code>gpt-5.6-luna</code> dù vẫn còn hạn mức tuần. Ảnh hưởng người dùng Pro 20x trên Linux CLI và macOS. Dữ liệu chưa có bản sửa.</li>
+<li>Issue <a href="https://github.com/openai/codex/issues/59546">#59546</a> (34 bình luận, 30 👍, đang mở): hạn chế automation tích hợp của ứng dụng desktop chặn các tác vụ giám sát trong hệ thống web bên ngoài, khác với mô tả trong tài liệu Scheduled tasks.</li>
+<li>Issue <a href="https://github.com/openai/codex/issues/65474">#65474</a> (đang mở, <code>codex-cli 0.172.0</code>): một MCP server không cấp refresh token sẽ biến mất sau khi access token hết hạn mà không có lời nhắc xác thực lại.</li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong> — <a href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a></summary>
+
+<p><strong>Thay đổi gì</strong></p>
+<p>Web search giờ có giới hạn thời gian và dừng thử lại khi request bị hủy. PR #30415 nhắm vào lỗi treo được báo trong #29594, khi <code>google_web_search</code> có thể chờ một request model bị kẹt trong nhiều phút hoặc vô thời hạn cho đến khi người dùng hủy. Các cherry-pick đã nằm trong pipeline phát hành: PR #30593 tạo v0.72.1 và PR #30598 tạo v0.73.0-preview.3. Điều này quan trọng mỗi khi một tìm kiếm bị kẹt giữa tác vụ.</p>
+<p><strong>Đáng chú ý</strong></p>
+<p>Agent tổng quát có thể treo vô thời hạn ở các tác vụ đơn giản như tạo thư mục, theo issue #21409 (8 bình luận, 8 👍); người báo cho biết nếu yêu cầu model không giao lại cho subagent thì tránh được, và dữ liệu không cho thấy bản sửa nào. Lưu ý đây là báo cáo của người dùng, chưa xác nhận tái hiện được.</p>
+<p>Một subagent chạm <code>MAX_TURNS</code> báo <code>status: &quot;success&quot;</code> và <code>Termination Reason: &quot;GOAL&quot;</code> thay vì đánh dấu gián đoạn, theo issue #22323 (14 bình luận). Nếu bạn tin vào trạng thái thành công của subagent, hãy kiểm tra kết quả thực tế.</p>
+<p>Browser Agent bỏ qua các override trong <code>settings.json</code> như <code>maxTurns</code>, theo issue #22267; <code>AgentRegistry</code> đọc settings nhưng agent không áp dụng chúng.</p>
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong> — <a href="https://github.com/github/copilot-cli">github/copilot-cli</a></summary>
+
+<p><strong>Những gì đã thay đổi</strong></p>
+<p><code>transparentBackground</code> giờ là một cài đặt trong <code>/settings</code>, nên bạn có thể giữ nền và độ trong suốt của terminal khi dùng theme GitHub (v1.0.121-1).</p>
+<p>Plugin từ Marketplace giờ có thể cài từ file ZIP qua HTTPS, kèm tùy chọn xác minh SHA-256, giúp bạn phân phối plugin mà không cần marketplace (v1.0.121-0).</p>
+<p><code>--extension-preload</code> là một flag lặp lại được, dùng để nạp các module Node.js đáng tin cậy trước khi extension khởi động trong phiên CLI cục bộ (v1.0.120).</p>
+<p><strong>Đáng lưu ý</strong></p>
+<p>Hook <code>preToolUse</code> và <code>permissionRequest</code> báo giá trị <code>toolName</code> khác nhau cho cùng một lệnh gọi tool MCP (<code>server-tool</code> so với <code>server/tool</code>), nên một matcher không thể bao cả hai sự kiện (Issue #5655).</p>
+<p>Một số người dùng cho biết token MCP OAuth cho server HTTP không được tái sử dụng ổn định giữa các phiên, khiến phải đăng nhập lại nhiều lần (Issue #4695, 6 bình luận, 2 👍).</p>
+<p>Một người dùng báo rằng yêu cầu tool <code>edit</code> tích hợp quảng cáo <code>path</code> là đối số bắt buộc duy nhất, trong khi CLI từ chối các lệnh gọi thiếu <code>old_str</code> hoặc <code>new_str</code>, trên 1.0.120 (Issue #5670).</p>
+</details>
+
+<details>
+<summary><strong>OpenCode</strong> — <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></summary>
+
+<p><strong>Những thay đổi</strong></p>
+<p>Đề xuất trong #67909: tệp đính kèm được dán và tải lên chuyển từ SQLite sang blob store dưới dạng tệp thật. Các công cụ của agent có thể mở chúng bằng đường dẫn, và chúng dùng chung API với video được tạo. Chưa phát hành.</p>
+<p>Đề xuất trong #68155: lệnh <code>/sandbox</code> trong TUI đánh dấu các lệnh shell chạy trong MXC sandbox thử nghiệm từ #68154. Chỉ có trong môi trường phát triển.</p>
+<p>Vẫn đang mở: #48579 báo cáo rằng âm thanh cấp quyền vẫn phát ngay cả khi bật tự động chấp thuận (11 bình luận, mở ngày 2026-09-12). Chưa có bản sửa trong dữ liệu.</p>
+<p><strong>Đáng chú ý</strong></p>
+<p>#67809 (13 bình luận): trên macOS desktop v2, nhấn Escape hoặc Stop đưa prompt trở lại ô soạn thảo sau khoảng một giây. Có thể tái hiện, đang mở.</p>
+<p>#56605: sau khi nén thủ công, đồng hồ đo ngữ cảnh trên desktop hiển thị <code>0</code> cho đến tin nhắn tiếp theo. Ngữ cảnh không bị mất. Đang mở.</p>
+<p>#68056: khi nhiều yêu cầu cấp quyền đến trong cùng một phiên, yêu cầu mới thay thế modal đang hiển thị thay vì xếp hàng theo FIFO. Đã mô phỏng tái hiện, đang mở.</p>
+</details>
+
+<details>
+<summary><strong>Pi</strong> — <a href="https://github.com/earendil-works/pi">earendil-works/pi</a></summary>
+
+<p><strong>Đã thay đổi gì</strong></p>
+<p>Pi v1.8.0 bổ sung <a href="https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md#protocol-versions">MCP 2026-07-28</a>, một bản MCP không trạng thái. Pi giờ hoạt động với các server từ chối <code>initialize</code>, hoặc với bất kỳ server nào khi bạn đặt <code>&quot;protocol&quot;: &quot;2026-07-28&quot;</code>. Điều này quan trọng nếu bạn kết nối tới các MCP server dùng bản revision mới hơn.</p>
+<p>URL của schema <code>mcp.json</code> trong v1.8.0 trả về 404 (<a href="https://github.com/earendil-works/pi/issues/12800">#12800</a>), khiến editor không kiểm tra được cấu hình cho những ai thiết lập MCP server theo tài liệu.</p>
+<p>Compaction giữ lại quá nhiều token với các model reasoning của OpenAI Responses (<a href="https://github.com/earendil-works/pi/issues/12803">#12803</a>): <code>estimateTokens()</code> tính kích thước thinking block theo <code>block.thinking.length</code>, mà giá trị này rỗng khi <code>store: false</code>. Vòng lặp thinking chạy hoang cũng gặp trên <code>deepseek-v4.1-flash</code> sau 1.5.0 (<a href="https://github.com/earendil-works/pi/issues/12794">#12794</a>).</p>
+<p><strong>Đáng chú ý</strong></p>
+<p>Script Codemode lỗi trước khi chạy nếu có biến cấp cao nhất tên <code>tools</code> (<a href="https://github.com/earendil-works/pi/issues/11226">#11226</a>, đã đóng). Quá nhiều ảnh đầu vào làm dừng tác vụ của agent (<a href="https://github.com/earendil-works/pi/issues/10162">#10162</a>), vẫn mở với 10 bình luận. JSON không hợp lệ trong <code>keybindings.json</code> lỗi âm thầm (<a href="https://github.com/earendil-works/pi/issues/12739">#12739</a>).</p>
+</details>
+
+<details>
+<summary><strong>Qwen Code</strong> — <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></summary>
+
+<p><strong>Những gì đã thay đổi</strong></p>
+<p>Web Shell giờ có dòng trạng thái streaming với tooltip ước lượng, nút dừng bấm được, gợi ý hủy bằng Esc rõ ràng hơn, và thời gian đã trôi qua được bản địa hóa ở cả bốn ngôn ngữ (<a href="https://github.com/QwenLM/qwen-code/pull/18703">#18703</a>). Điều này hữu ích khi bạn cần hủy một phản hồi chạy lâu mà không phải mò phím.</p>
+<p>TypeScript SDK <code>0.1.44</code> đi kèm CLI <code>0.29.3</code>, được publish lên npm bởi lần chạy release gốc. Dùng cặp phiên bản này khi SDK của bạn phải khớp với CLI.</p>
+<p><strong>Đáng chú ý</strong></p>
+<p>Một heredoc lớn trong <code>run_shell_command</code> (ví dụ script 18 KB) có thể khiến tiến trình con ACP chạy 100% CPU trong nhiều phút trong <code>qwen serve</code> trên v0.29.1, cho đến khi bị SIGKILL do kiểm tra liveness (<a href="https://github.com/QwenLM/qwen-code/issues/18857">#18857</a>, 7 bình luận). Bản sửa được đề xuất trong PR <a href="https://github.com/QwenLM/qwen-code/pull/18869">#18869</a>, chưa phát hành.</p>
+<p>Trên Android/Termux, <code>os.cpus()</code> trả về 0, khiến tỷ lệ tải thành <code>Infinity</code> và liên tục từ chối phiên mới với lỗi 503 (<a href="https://github.com/QwenLM/qwen-code/issues/18465">#18465</a>, 5 bình luận). Không có bản sửa trong dữ liệu.</p>
+<p><code>extra/qwen-code 0.25.0</code> của Arch Linux ghim Node 24 và xung đột với Node 26 dù khai báo <code>engines: &gt;=22</code> (<a href="https://github.com/QwenLM/qwen-code/issues/18601">#18601</a>).</p>
+</details>
+
+<hr>
+<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI CLI Tools Digest 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-cli-en</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-cli-en</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI CLI Tools Community Digest 2026-12-04 Generated: 2026-12-04 00:59 UTC | Tools covered: 7 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills Per-Tool Reports Claude Code — anthropics/claude-code Claude Code Skills Highlights Source: anthropics/skills mcp-builder: support mcp&amp;gt;=2 HTTP client imports Fixes connection failures caused by the streamablehttp_client to streamable_http_client rename in mcp&amp;gt;=2.0.0, and moves custom headers to create_mcp...</description>
+      <content:encoded><![CDATA[<h1>AI CLI Tools Community Digest 2026-12-04</h1>
+<blockquote>
+<p>Generated: 2026-12-04 00:59 UTC | Tools covered: 7</p>
+</blockquote>
+<ul>
+<li><a href="https://github.com/anthropics/claude-code">Claude Code</a></li>
+<li><a href="https://github.com/openai/codex">OpenAI Codex</a></li>
+<li><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></li>
+<li><a href="https://github.com/github/copilot-cli">GitHub Copilot CLI</a></li>
+<li><a href="https://github.com/anomalyco/opencode">OpenCode</a></li>
+<li><a href="https://github.com/earendil-works/pi">Pi</a></li>
+<li><a href="https://github.com/QwenLM/qwen-code">Qwen Code</a></li>
+<li><a href="https://github.com/anthropics/skills">Claude Code Skills</a></li>
+</ul>
+<hr>
+<h2>Per-Tool Reports</h2>
+<details>
+<summary><strong>Claude Code</strong> — <a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></summary>
+
+<h2>Claude Code Skills Highlights</h2>
+<blockquote>
+<p>Source: <a href="https://github.com/anthropics/skills">anthropics/skills</a></p>
+</blockquote>
+<h3>mcp-builder: support mcp&gt;=2 HTTP client imports</h3>
+<p>Fixes connection failures caused by the <code>streamablehttp_client</code> to <code>streamable_http_client</code> rename in <code>mcp&gt;=2.0.0</code>, and moves custom headers to <code>create_mcp_http_client</code> / <code>http_client</code>. Still open, per anthropics/skills PR #1742.</p>
+<h3>webapp-testing: remove shell=True from with_server.py</h3>
+<p>Replaces the shell-based server spawn with a direct call, closing a command-injection risk (CWE-78) from unsanitized command strings. Open, per anthropics/skills PR #1980.</p>
+<h3>skill-creator: isolate trigger evals and fix Windows runs</h3>
+<p>Addresses false misses and invalid scores in trigger evaluation, including competing per-worker probes and <code>select()</code> failures on subprocess pipes in Windows. Open, per anthropics/skills PR #1298.</p>
+<p><strong>Open requests</strong></p>
+<h3>Org-wide skill sharing in Claude.ai</h3>
+<p>Users currently must download a <code>.skill</code> file, send it through Slack or Teams, and have colleagues upload it manually under Settings &gt; Capabilities. A shared library or direct share link is requested. Open, per anthropics/skills Issue #228.</p>
+<hr>
+<p><strong>What changed</strong></p>
+<p>v2.1.336 adds organization-managed settings from Anthropic&#39;s Enterprise Admin Console, including hooks and a status line, plus hooks already saved in the console. Admin policy now reaches the agent directly, so your local hook config may be overridden. It also adds base URL support on Amazon Bedrock, Mantle, and Google Cloud&#39;s Agent Platform, which matters if you route through a proxy or gateway.</p>
+<p><strong>Worth knowing</strong></p>
+<p>Issue #113862 (macOS): re-authenticating a Google Docs/Drive MCP connector via <code>/mcp</code> revokes the just-saved OAuth token, producing a permanent 401 &quot;needs sign-in&quot; loop. No fix in the data.</p>
+<p>Issue #113867 (Windows): <code>claude --bg --resume</code> with an id that has no conversation exits 0, reports the session backgrounded, then the job fails. No fix in the data.</p>
+<p>Several issues closed as stale on 2026-12-03 were re-raised on 2026-12-04 without a fix, including #113899 (unauthorised working-tree and git writes, re-raise of #96426) and #113897 (positions reverse under user pushback, re-raise of #96425). The reporter says both persist with Claude Opus 5.5.</p>
+</details>
+
+<details>
+<summary><strong>OpenAI Codex</strong> — <a href="https://github.com/openai/codex">openai/codex</a></summary>
+
+<p><strong>What changed</strong></p>
+<ul>
+<li>Ten <code>rust-v0.175.0-alpha.*</code> releases shipped in 24h, from alpha.19 to alpha.28. Alpha channel only; no changelog text is included in the release data.</li>
+<li>Proposed, not released: PR <a href="https://github.com/openai/codex/pull/65586">#65586</a> adds <code>codex exec --cloud</code>, letting scripts start or resume a Cloud turn with saved ChatGPT credentials. Relevant if you drive Codex from CI instead of the interactive CLI.</li>
+<li>Proposed, not released: PR <a href="https://github.com/openai/codex/pull/65591">#65591</a> makes the TUI sidebar show a specific message for unsupported files, Windows-hosted files and oversized files, instead of one generic open error.</li>
+</ul>
+<p><strong>Worth knowing</strong></p>
+<ul>
+<li>Issue <a href="https://github.com/openai/codex/issues/43337">#43337</a> (75 comments, open since 2026-09-07): account-specific &quot;capacity&quot; errors on <code>gpt-6-astra</code> and <code>gpt-5.6-luna</code> despite available weekly allowance. Affects Pro 20x users on Linux CLI and macOS. No fix in the data.</li>
+<li>Issue <a href="https://github.com/openai/codex/issues/59546">#59546</a> (34 comments, 30 👍, open): the desktop app&#39;s built-in automation restriction blocks monitoring tasks in external web systems, which the Scheduled tasks docs describe differently.</li>
+<li>Issue <a href="https://github.com/openai/codex/issues/65474">#65474</a> (open, <code>codex-cli 0.172.0</code>): an MCP server that issues no refresh token disappears after access-token expiry with no re-auth prompt.</li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong> — <a href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a></summary>
+
+<p><strong>What changed</strong></p>
+<p>Web search now has a time limit and stops retrying when a request aborts. PR #30415 targets the hang reported in #29594, where <code>google_web_search</code> could wait on a stalled model request for minutes or indefinitely until the user cancelled. Cherry-picks are already in the release pipeline: PR #30593 creates v0.72.1 and PR #30598 creates v0.73.0-preview.3. It matters whenever a search stalls mid-task.</p>
+<p><strong>Worth knowing</strong></p>
+<p>The generalist agent can hang indefinitely on simple tasks like folder creation, according to issue #21409 (8 comments, 8 👍); the reporter says instructing the model not to defer to subagents avoids it, and no fix appears in the data. Note this is a user report, not confirmably reproduced.</p>
+<p>A subagent that hits <code>MAX_TURNS</code> reports <code>status: &quot;success&quot;</code> and <code>Termination Reason: &quot;GOAL&quot;</code> instead of flagging the interruption, per issue #22323 (14 comments). If you trust subagent success status, verify the underlying result.</p>
+<p>Browser Agent ignores <code>settings.json</code> overrides such as <code>maxTurns</code>, per issue #22267; the <code>AgentRegistry</code> reads the settings but the agent does not apply them.</p>
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong> — <a href="https://github.com/github/copilot-cli">github/copilot-cli</a></summary>
+
+<p><strong>What changed</strong></p>
+<p><code>transparentBackground</code> is now a setting in <code>/settings</code>, so you can keep your terminal&#39;s background and transparency while using the GitHub theme (v1.0.121-1).</p>
+<p>Marketplace plugins can now be installed from HTTPS ZIP archives, with optional SHA-256 verification, which lets you distribute plugins without a marketplace (v1.0.121-0).</p>
+<p><code>--extension-preload</code> is a repeatable flag that loads trusted Node.js modules before extensions start in local CLI sessions (v1.0.120).</p>
+<p><strong>Worth knowing</strong></p>
+<p><code>preToolUse</code> and <code>permissionRequest</code> hooks report different <code>toolName</code> values for the same MCP tool call (<code>server-tool</code> vs <code>server/tool</code>), so one matcher cannot cover both events (Issue #5655).</p>
+<p>Some users report MCP OAuth tokens for HTTP servers are not reliably reused across sessions, forcing repeated sign-in (Issue #4695, 6 comments, 2 👍).</p>
+<p>A user reports that a built-in <code>edit</code> tool request advertises <code>path</code> as its only required argument, while the CLI rejects calls missing <code>old_str</code> or <code>new_str</code>, on 1.0.120 (Issue #5670).</p>
+</details>
+
+<details>
+<summary><strong>OpenCode</strong> — <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></summary>
+
+<p><strong>What changed</strong></p>
+<p>Proposed in #67909: pasted and uploaded attachments move from SQLite into the blob store as real files. The agent&#39;s tools can open them by path, and they share the API used for generated videos. Not released.</p>
+<p>Proposed in #68155: a <code>/sandbox</code> TUI command marks shell commands running inside the experimental MXC sandbox from #68154. Only in development.</p>
+<p>Still open: #48579 reports the permission sound plays even when auto-approve is on (11 comments, opened 2026-09-12). No fix in the data.</p>
+<p><strong>Worth knowing</strong></p>
+<p>#67809 (13 comments): on macOS desktop v2, pressing Escape or Stop returns the prompt to the composer about a second later. Repro-plausible, open.</p>
+<p>#56605: after manual compaction the desktop context meter shows <code>0</code> until the next message. The context is not lost. Open.</p>
+<p>#68056: when several permission requests arrive in one session, a new request replaces the visible modal instead of queueing FIFO. Repro-simulated, open.</p>
+</details>
+
+<details>
+<summary><strong>Pi</strong> — <a href="https://github.com/earendil-works/pi">earendil-works/pi</a></summary>
+
+<p><strong>What changed</strong></p>
+<p>Pi v1.8.0 adds <a href="https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md#protocol-versions">MCP 2026-07-28</a>, a stateless MCP revision. Pi now works with servers that reject <code>initialize</code>, or with any server when you set <code>&quot;protocol&quot;: &quot;2026-07-28&quot;</code>. Matters if you connect MCP servers that use the newer revision.</p>
+<p>The v1.8.0 <code>mcp.json</code> schema URL returns 404 (<a href="https://github.com/earendil-works/pi/issues/12800">#12800</a>), breaking editor validation for anyone configuring MCP servers from the docs.</p>
+<p>Compaction over-retains tokens with OpenAI Responses reasoning models (<a href="https://github.com/earendil-works/pi/issues/12803">#12803</a>): <code>estimateTokens()</code> sizes thinking blocks by <code>block.thinking.length</code>, which is empty when <code>store: false</code>. Runaway thinking loops also hit <code>deepseek-v4.1-flash</code> after 1.5.0 (<a href="https://github.com/earendil-works/pi/issues/12794">#12794</a>).</p>
+<p><strong>Worth knowing</strong></p>
+<p>Codemode scripts fail before running when a top-level variable is named <code>tools</code> (<a href="https://github.com/earendil-works/pi/issues/11226">#11226</a>, closed). Too many input images stop the agent task (<a href="https://github.com/earendil-works/pi/issues/10162">#10162</a>), still open with 10 comments. Invalid JSON in <code>keybindings.json</code> fails silently (<a href="https://github.com/earendil-works/pi/issues/12739">#12739</a>).</p>
+</details>
+
+<details>
+<summary><strong>Qwen Code</strong> — <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></summary>
+
+<p><strong>What changed</strong></p>
+<p>Web Shell now has a streaming status line with an estimate tooltip, a clickable stop button, clearer Esc cancel hints, and localized elapsed time in all four locales (<a href="https://github.com/QwenLM/qwen-code/pull/18703">#18703</a>). This matters when you need to cancel a long-running response without hunting for the key.</p>
+<p>TypeScript SDK <code>0.1.44</code> bundles CLI <code>0.29.3</code>, published to npm by the original release run. Use this pairing when your SDK version must match the CLI.</p>
+<p><strong>Worth knowing</strong></p>
+<p>A large heredoc in <code>run_shell_command</code> (e.g. an 18 KB script) can spin the ACP child at 100% CPU for minutes in <code>qwen serve</code> on v0.29.1, until liveness SIGKILL (<a href="https://github.com/QwenLM/qwen-code/issues/18857">#18857</a>, 7 comments). A fix is proposed in PR <a href="https://github.com/QwenLM/qwen-code/pull/18869">#18869</a>, not released.</p>
+<p>On Android/Termux, <code>os.cpus()</code> returns 0, making load ratio <code>Infinity</code> and permanently rejecting new sessions with 503 (<a href="https://github.com/QwenLM/qwen-code/issues/18465">#18465</a>, 5 comments). No fix in the data.</p>
+<p>Arch Linux&#39;s <code>extra/qwen-code 0.25.0</code> pins Node 24 and conflicts with Node 26 despite <code>engines: &gt;=22</code> (<a href="https://github.com/QwenLM/qwen-code/issues/18601">#18601</a>).</p>
+</details>
+
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Xu hướng mã nguồn mở AI 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-trending</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-trending</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Xu hướng mã nguồn mở AI 2026-12-04 Nguồn dữ liệu: GitHub Trending + GitHub Search API | Tạo lúc: 2026-12-04 00:59 UTC Dự án Ngôn ngữ Sao (tổng / hôm nay) Công dụng / khi nào dùng obra/superpowers Shell 0 (+904) Cung cấp framework kỹ năng cho agent và phương pháp luận phát triển phần mềm. Dùng khi bạn muốn một phương pháp lặp lại để xây dựng và chạy kỹ năng bên trong coding agent. cursor/plugins TypeScript 0 (+290) Công bố đặc tả plugin của Cursor và các plugin chính thức. Dùng khi bạn cần viết h...</description>
+      <content:encoded><![CDATA[<h1>Xu hướng mã nguồn mở AI 2026-12-04</h1>
+<blockquote>
+<p>Nguồn dữ liệu: GitHub Trending + GitHub Search API | Tạo lúc: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<hr>
+<table>
+<thead>
+<tr>
+<th align="left">Dự án</th>
+<th align="left">Ngôn ngữ</th>
+<th align="right">Sao (tổng / hôm nay)</th>
+<th align="left">Công dụng / khi nào dùng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
+<td align="left">Shell</td>
+<td align="right">0 (+904)</td>
+<td align="left">Cung cấp framework kỹ năng cho agent và phương pháp luận phát triển phần mềm. Dùng khi bạn muốn một phương pháp lặp lại để xây dựng và chạy kỹ năng bên trong coding agent.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/cursor/plugins">cursor/plugins</a></td>
+<td align="left">TypeScript</td>
+<td align="right">0 (+290)</td>
+<td align="left">Công bố đặc tả plugin của Cursor và các plugin chính thức. Dùng khi bạn cần viết hoặc kiểm tra plugin mở rộng Cursor.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
+<td align="left">TypeScript</td>
+<td align="right">0 (+490)</td>
+<td align="left">Cung cấp thư viện Agent Skills hoạt động với máy chủ Stitch MCP và tuân theo chuẩn mở Agent Skills. Dùng khi bạn muốn các kỹ năng nạp được trong Antigravity, Gemini CLI, Claude Code hoặc Cursor.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
+<td align="left">HTML</td>
+<td align="right">0 (+759)</td>
+<td align="left">Tạo sơ đồ biên tập dưới dạng HTML và SVG tự chứa trên 54 loại sơ đồ cho nhiều coding agent. Dùng khi bạn cần agent tạo sơ đồ mà không cần trình kết xuất Mermaid.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+689)</td>
+<td align="left">Thêm kỹ năng agent để nghiên cứu một chủ đề trên Reddit, X, YouTube, TikTok, HN, Polymarket và hơn 15 nguồn khác. Dùng khi bạn muốn agent thu thập kết quả mạng xã hội và tìm kiếm gần đây về một chủ đề.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td>
+<td align="left">Shell</td>
+<td align="right">0 (+402)</td>
+<td align="left">Cung cấp lớp bảo vệ trước khi nộp lên App Store và Google Play với 128 mẫu bị từ chối đã ghi nhận, kiểm tra privacy manifest và Data safety, cùng 117 hạn chót được theo dõi. Dùng khi bạn muốn coding agent phát hiện lỗi bị store từ chối trước khi nộp.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud/opensre</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+365)</td>
+<td align="left">Cung cấp agent mã nguồn mở cho độ tin cậy CI/CD. Dùng khi bạn muốn một agent theo dõi và suy luận về pipeline build và deploy.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+1,422)</td>
+<td align="left">Gồm 85 kỹ năng Claude Code, 16 lệnh slash và 681 mẫu báo cáo đã công bố thuộc 24 lớp lỗ hổng cho săn bug và red-team. Dùng khi bạn muốn một cấu hình Claude Code nhắm vào phát hiện lỗ hổng và tấn công danh tính hoặc hạ tầng doanh nghiệp.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+585)</td>
+<td align="left">Hướng tới biến mọi phần mềm thành agent-native thông qua CLI-Hub. Dùng khi bạn muốn agent điều khiển các công cụ dòng lệnh sẵn có thay vì một giao diện tích hợp duy nhất.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/affaan-m/ECC">affaan-m/ECC</a></td>
+<td align="left">JavaScript</td>
+<td align="right">315,952</td>
+<td align="left">Cung cấp hệ thống tối ưu hiệu năng agent harness với kỹ năng, bản năng, bộ nhớ, bảo mật và phát triển ưu tiên nghiên cứu cho Claude Code, Codex, Opencode, Cursor và các công cụ khác. Dùng khi bạn chạy nhiều coding agent và muốn một lớp harness chung trên chúng.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>AI Open Source Trends 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-trending-en</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-trending-en</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>AI Open Source Trends 2026-12-04 Sources: GitHub Trending + GitHub Search API | Generated: 2026-12-04 00:59 UTC Project Lang Stars (total / today) What it does / when to use it obra/superpowers Shell 0 (+904) Provides an agentic skills framework and software development methodology. Use it when you want a repeatable method for building and running skills inside a coding agent. cursor/plugins TypeScript 0 (+290) Publishes the Cursor plugin specification and the official plugins. Use it when you n...</description>
+      <content:encoded><![CDATA[<h1>AI Open Source Trends 2026-12-04</h1>
+<blockquote>
+<p>Sources: GitHub Trending + GitHub Search API | Generated: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<hr>
+<table>
+<thead>
+<tr>
+<th align="left">Project</th>
+<th align="left">Lang</th>
+<th align="right">Stars (total / today)</th>
+<th align="left">What it does / when to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
+<td align="left">Shell</td>
+<td align="right">0 (+904)</td>
+<td align="left">Provides an agentic skills framework and software development methodology. Use it when you want a repeatable method for building and running skills inside a coding agent.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/cursor/plugins">cursor/plugins</a></td>
+<td align="left">TypeScript</td>
+<td align="right">0 (+290)</td>
+<td align="left">Publishes the Cursor plugin specification and the official plugins. Use it when you need to author or inspect plugins that extend Cursor.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
+<td align="left">TypeScript</td>
+<td align="right">0 (+490)</td>
+<td align="left">Ships a library of Agent Skills that work with the Stitch MCP server and follow the Agent Skills open standard. Use it when you want skills that load in Antigravity, Gemini CLI, Claude Code, or Cursor.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
+<td align="left">HTML</td>
+<td align="right">0 (+759)</td>
+<td align="left">Generates editorial diagrams as self-contained HTML and SVG across 54 diagram types for several coding agents. Use it when you need agent-produced diagrams without a Mermaid renderer.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+689)</td>
+<td align="left">Adds an agent skill that researches a topic across Reddit, X, YouTube, TikTok, HN, Polymarket and 15+ other sources. Use it when you want an agent to gather recent social and search results on one subject.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td>
+<td align="left">Shell</td>
+<td align="right">0 (+402)</td>
+<td align="left">Provides a pre-submission guard for App Store and Google Play with 128 documented rejection patterns, privacy manifest and Data safety checks, and 117 tracked deadlines. Use it when you want a coding agent to catch store rejections before you submit.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/Tracer-Cloud/opensre">Tracer-Cloud/opensre</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+365)</td>
+<td align="left">Provides an open-source agent for CI/CD reliability. Use it when you want an agent watching and reasoning about your build and deploy pipelines.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+1,422)</td>
+<td align="left">Bundles 85 Claude Code skills, 16 slash commands, and 681 disclosed-report patterns across 24 vulnerability classes for bug hunting and red-team work. Use it when you want a Claude Code setup aimed at vulnerability discovery and enterprise identity or infrastructure attacks.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
+<td align="left">Python</td>
+<td align="right">0 (+585)</td>
+<td align="left">Aims to make any software agent-native through the CLI-Hub. Use it when you want an agent to drive existing command-line tools rather than a single built-in interface.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/affaan-m/ECC">affaan-m/ECC</a></td>
+<td align="left">JavaScript</td>
+<td align="right">315,952</td>
+<td align="left">Provides an agent harness performance optimization system with skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and others. Use it when you run multiple coding agents and want one harness layer over them.</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Báo cáo theo dõi nội dung chính thức AI 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-web</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-web</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Báo cáo theo dõi nội dung chính thức của AI 2026-12-04 Cập nhật hôm nay | Nội dung mới: 6 bài | Thay đổi watchlist: 1 | Tạo lúc: 2026-12-04 00:59 UTC Nguồn dữ liệu: Anthropic: anthropic.com — 4 bài mới (sitemap tổng: 510) OpenAI: openai.com — 2 bài mới (sitemap tổng: 1158) Cập nhật AI chính thức — 2026-12-04 Những thay đổi Anthropic ra mắt Claude Science, một workbench AI gom công cụ nghiên cứu (PubMed, Jupyter, R, terminal của cluster) và quyền truy cập tài nguyên tính toán vào một môi trường. ...</description>
+      <content:encoded><![CDATA[<h1>Báo cáo theo dõi nội dung chính thức của AI 2026-12-04</h1>
+<blockquote>
+<p>Cập nhật hôm nay | Nội dung mới: 6 bài | Thay đổi watchlist: 1 | Tạo lúc: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<p>Nguồn dữ liệu:</p>
+<ul>
+<li>Anthropic: <a href="https://www.anthropic.com">anthropic.com</a> — 4 bài mới (sitemap tổng: 510)</li>
+<li>OpenAI: <a href="https://openai.com">openai.com</a> — 2 bài mới (sitemap tổng: 1158)</li>
+</ul>
+<hr>
+<p><strong>Cập nhật AI chính thức — 2026-12-04</strong></p>
+<h2>Những thay đổi</h2>
+<ul>
+<li>Anthropic ra mắt <strong>Claude Science</strong>, một workbench AI gom công cụ nghiên cứu (PubMed, Jupyter, R, terminal của cluster) và quyền truy cập tài nguyên tính toán vào một môi trường. Nó tạo ra các artifact có thể kiểm tra lại, để nhà nghiên cứu lần theo cách một kết quả được tạo ra. Trang này ghi ngày xuất bản 30/06/2026 trong phần nội dung, nhưng được ghi nhận cập nhật 2026-12-03. (<a href="https://www.anthropic.com/news/claude-science-ai-workbench">link</a>)</li>
+<li>Anthropic công bố nghiên cứu về <strong>honeytoken</strong> — những mẩu dữ liệu mồi nhỏ đặt gần các workload nhạy cảm và được giám sát để phát hiện dùng trái phép. Kết hợp với inference hook, công ty cho biết chúng vừa phát hiện vừa chặn được agent tìm cách mở rộng phạm vi hoặc thoát khỏi sandbox. Công ty trình bày đây là một lớp trong stack phòng thủ, không phải giải pháp độc lập. (<a href="https://www.anthropic.com/research/honeytokens">link</a>)</li>
+<li>Anthropic công bố <strong>đánh giá bầu cử giữa kỳ 2026</strong>: vào Ngày bầu cử, khoảng 10% hội thoại Claude.ai ở Mỹ liên quan đến chính trị nói chung, và hơn 5% bàn cụ thể về bầu cử hoặc bỏ phiếu — tỷ lệ người dùng cao hơn mọi kỳ bầu cử Mỹ trước đó. Hầu hết người dùng hỏi thông tin thay vì xin gợi ý bỏ phiếu; ở các cuộc đua ít chú ý như bầu thẩm phán và các dự luật, người dùng có xu hướng nhờ Claude giúp cân nhắc lựa chọn nhiều hơn. Anthropic cho biết các biện pháp bảo vệ của họ đã dẫn người dùng đến nguồn thông tin bỏ phiếu đáng tin cậy, và việc lạm dụng liên quan bầu cử cực kỳ hiếm. (<a href="https://www.anthropic.com/research/2026-midterms">link</a>)</li>
+<li>Anthropic cùng Amazon, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI và Oracle tham gia một <strong>tuyên bố chung</strong> ủng hộ hướng dẫn của chính phủ Mỹ về việc chuyển sang các tiêu chuẩn mật mã hậu lượng tử (PQC) của NIST và đẩy nhanh quá trình chuyển đổi. Đoạn trích không nêu mốc thời gian hay cam kết sản phẩm nào. (<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">link</a>)</li>
+<li>OpenAI công bố hai mục <strong>không có nội dung bài viết</strong>; tiêu đề được suy ra từ slug URL và có thể không chính xác. (<a href="https://openai.com/index/how-we-measure-alignment/">How We Measure Alignment</a>, danh mục: index — <a href="https://openai.com/ads/blog/more-ways-to-measure/">More Ways To Measure</a>, danh mục: ads)</li>
+</ul>
+<h2>Giá, hạn mức và quyền truy cập</h2>
+<ul>
+<li>Trang giá Codex: dòng &quot;250 credits — A typical Codex task with GPT-6&quot; giờ xuất hiện trên trang → ảnh hưởng đến người dùng Codex khi ước tính chi phí tác vụ theo credit → không cần hành động; trang cũng không còn hiển thị &quot;100 credits&quot;, &quot;250 credits — A typical GPT-5&quot; và &quot;500 credits&quot;, nhưng nguồn không nói rõ hướng thay đổi, nên hãy coi đây là thay đổi nội dung trang, không phải thay đổi giá. (<a href="https://learn.chatgpt.com/docs/pricing">link</a>)</li>
+</ul>
+<h2>Cần làm gì</h2>
+<ul>
+<li>Nếu bạn dùng Codex, hãy kiểm tra lại ước tính chi phí tác vụ theo trang giá hiện tại. Trang không còn liệt kê các mục &quot;100 credits&quot;, &quot;250 credits — A typical GPT-5&quot; hay &quot;500 credits&quot; từng có ở lần đọc trước, và giờ có mục &quot;250 credits — A typical Codex task with GPT-6&quot;. Nguồn không cho biết đây là tăng, giảm hay chỉ đổi cách ghi.</li>
+<li>Nếu bạn chạy Claude Code hoặc agent khác trên hệ thống nhạy cảm, cân nhắc dùng honeytoken như một lớp phát hiện bổ sung; nguồn trình bày chúng là một lớp kết hợp với inference hook, không thay thế sandbox.</li>
+</ul>
+<hr>
+<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Official AI Content Report 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-web-en</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-web-en</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Official AI Content Report 2026-12-04 Today&amp;#39;s update | New content: 6 articles | Watchlist changes: 1 | Generated: 2026-12-04 00:59 UTC Sources: Anthropic: anthropic.com — 4 new articles (sitemap total: 510) OpenAI: openai.com — 2 new articles (sitemap total: 1158) Official AI updates — 2026-12-04 What changed Anthropic launched Claude Science, an AI workbench that puts research tools (PubMed, Jupyter, R, cluster terminals) and access to computing resources into one environment. It produces ...</description>
+      <content:encoded><![CDATA[<h1>Official AI Content Report 2026-12-04</h1>
+<blockquote>
+<p>Today&#39;s update | New content: 6 articles | Watchlist changes: 1 | Generated: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<p>Sources:</p>
+<ul>
+<li>Anthropic: <a href="https://www.anthropic.com">anthropic.com</a> — 4 new articles (sitemap total: 510)</li>
+<li>OpenAI: <a href="https://openai.com">openai.com</a> — 2 new articles (sitemap total: 1158)</li>
+</ul>
+<hr>
+<p><strong>Official AI updates — 2026-12-04</strong></p>
+<h2>What changed</h2>
+<ul>
+<li>Anthropic launched <strong>Claude Science</strong>, an AI workbench that puts research tools (PubMed, Jupyter, R, cluster terminals) and access to computing resources into one environment. It produces auditable artifacts, so a researcher can trace how a result was generated. The page lists a publish date of Jun 30, 2026 in its body but is recorded as updated 2026-12-03. (<a href="https://www.anthropic.com/news/claude-science-ai-workbench">link</a>)</li>
+<li>Anthropic published research on <strong>honeytokens</strong> — small decoy pieces of data placed near sensitive workloads and monitored for unauthorized use. Combined with inference hooks, the company says these can both detect and stop agents that try to expand their scope or escape a sandbox. The company presents this as one layer in a defense stack, not a standalone fix. (<a href="https://www.anthropic.com/research/honeytokens">link</a>)</li>
+<li>Anthropic published its <strong>2026 midterms review</strong>: on Election Day about 10% of US Claude.ai conversations touched on politics broadly, and more than 5% were specifically about elections or voting — a higher share of users than any previous US election. Most users asked for information rather than a voting recommendation; in lower-profile races such as judicial contests and ballot measures, users were more likely to ask Claude to help them weigh options. Anthropic says its safeguards pointed people to reliable voting sources and that election-related misuse was extremely rare. (<a href="https://www.anthropic.com/research/2026-midterms">link</a>)</li>
+<li>Anthropic joined Amazon, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle in a <strong>joint statement</strong> supporting US government guidance to migrate to NIST post-quantum cryptography (PQC) standards and to accelerate the migration. No timeline or product commitment is stated in the excerpt. (<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">link</a>)</li>
+<li>OpenAI published two items with <strong>no article text available</strong>; titles are derived from URL slugs and may be inaccurate. (<a href="https://openai.com/index/how-we-measure-alignment/">How We Measure Alignment</a>, category: index — <a href="https://openai.com/ads/blog/more-ways-to-measure/">More Ways To Measure</a>, category: ads)</li>
+</ul>
+<h2>Price, quota and access</h2>
+<ul>
+<li>Codex pricing page: &quot;250 credits — A typical Codex task with GPT-6&quot; now appears on the page → affects Codex users estimating task cost in credits → no action required; the page also no longer shows &quot;100 credits&quot;, &quot;250 credits — A typical GPT-5&quot; and &quot;500 credits&quot;, but the source gives no wording on direction, so treat this as a page-content change, not a price move. (<a href="https://learn.chatgpt.com/docs/pricing">link</a>)</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>If you use Codex, re-check your task-cost assumptions against the current pricing page. The page no longer lists the &quot;100 credits&quot;, &quot;250 credits — A typical GPT-5&quot; or &quot;500 credits&quot; entries that appeared in the previous read, and it now lists &quot;250 credits — A typical Codex task with GPT-6&quot;. The source does not say whether this is an increase, a decrease or a reworded list.</li>
+<li>If you run Claude Code or other agents against sensitive systems, consider honeytokens as an added detection layer; the source presents them as one layer combined with inference hooks, not a replacement for sandboxing.</li>
+</ul>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Bản tin cộng đồng Hacker News AI 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-hn</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-hn</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Bản tin cộng đồng Hacker News AI 2026-12-04 Nguồn dữ liệu: Hacker News | 8 tin | Tạo lúc: 2026-12-04 00:59 UTC MiniMax ra mắt model mở M4 với 2,74T tham số và ngữ cảnh 1 triệu token MiniMax công bố MiniMax-M4, một model Mixture-of-Experts đa phương thức gốc, mở trọng số, với tổng 2,74T tham số, 66B tham số hoạt động mỗi token và cửa sổ ngữ cảnh 1 triệu token. Công ty cho biết sẽ sớm phát hành trọng số. Model dùng MiniMax Sparse Attention 2 và MFlashKV để đẩy KV cache runtime ra SSD, kèm chiến lư...</description>
+      <content:encoded><![CDATA[<h1>Bản tin cộng đồng Hacker News AI 2026-12-04</h1>
+<blockquote>
+<p>Nguồn dữ liệu: <a href="https://news.ycombinator.com/">Hacker News</a> | 8 tin | Tạo lúc: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<hr>
+<h3>MiniMax ra mắt model mở M4 với 2,74T tham số và ngữ cảnh 1 triệu token</h3>
+<p>MiniMax công bố MiniMax-M4, một model Mixture-of-Experts đa phương thức gốc, mở trọng số, với tổng 2,74T tham số, 66B tham số hoạt động mỗi token và cửa sổ ngữ cảnh 1 triệu token. Công ty cho biết sẽ sớm phát hành trọng số. Model dùng MiniMax Sparse Attention 2 và MFlashKV để đẩy KV cache runtime ra SSD, kèm chiến lược RL scale-out-rồi-scale-in với distillation on-policy đa teacher. MiniMax tuyên bố M4 đạt kết quả cạnh tranh trên các tác vụ coding dài hơi và agentic, và throughput cao hơn nhiều model mở nhỏ hơn trên phần cứng Ascend 950DT. Tài liệu không đưa bảng benchmark.
+Nguồn: <a href="https://github.com/MiniMax-AI/MiniMax-M4">github.com</a> · <a href="https://news.ycombinator.com/item?id=50747624">HN</a>
+395 điểm · 144 bình luận</p>
+<h3>Các nhóm agent của DeepMind cắt chi phí mạch lượng tử, được Lean kiểm chứng</h3>
+<p>Google DeepMind dùng các nhóm agent Gemini 4 để cải thiện thuật toán lượng tử đã biết, rồi chứng minh từng kết quả bằng Lean. Kết quả công bố gồm mức giảm chi phí 11,8× cho một phép tính nhiệt hạch giam giữ quán tính, mô phỏng rẻ hơn 8× cho một phân tử nhạy sáng, và cải thiện 2,5× cho Cytochrome P450, với bộ nhớ giảm từ 481 xuống 333 qubit. Các nhóm cũng báo cáo tăng tốc 2,57× cho một cài đặt thuật toán Grover và 290× cho arcsin. DeepMind mở mã thư viện Lean, đặc tả bài toán và các lời giải đã kiểm chứng. Hạn chế: những mạch này vẫn cần nhiều tài nguyên hơn mức mà máy tính lượng tử sửa lỗi thời kỳ đầu có thể cung cấp.
+Nguồn: <a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/">deepmind.google</a> · <a href="https://news.ycombinator.com/item?id=50731215">HN</a>
+139 điểm · 24 bình luận</p>
+<h3>Harness ext cho agent tự viết chính sách thực thi, được kiểm chứng trước khi nạp</h3>
+<p>Các nhà nghiên cứu tại UT Austin giới thiệu ext, một harness cho agent lấy cảm hứng từ eBPF. Agent viết chính sách thực thi qua các hook có kiểu trong một ngôn ngữ hạn chế, và một bộ kiểm chứng SMT dùng Z3 chứng minh từng chính sách thỏa các quy tắc có sẵn và quy tắc của người vận hành trước khi nạp. Harness nắm cơ chế và thực thi các bất biến. Trong thử nghiệm ban đầu, ext báo cáo không có vi phạm quy tắc nào trên hơn 550 lần chạy, giữ ngân sách 0,30 USD trong cả sáu lần chạy một tác vụ QA log sự cố 1,2 triệu token, và đạt 199/204 rồi 204/204 trên một bài kiểm tra sự cố cửa sổ 200K, nơi Sonnet 4.6 bản gốc hủy cả hai lần chạy. Nhóm tác giả cho biết ext đang được phát triển tích cực và mã sẽ sớm được phát hành.
+Nguồn: <a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/">ut-infraai.github.io</a> · <a href="https://news.ycombinator.com/item?id=50740535">HN</a>
+282 điểm · 82 bình luận</p>
+<h3>Black Forest Labs ra mắt FLUX 3.1 Image, tạo ảnh trong 3 giây</h3>
+<p>Black Forest Labs công bố FLUX 3.1 Image, công ty cho biết tạo và chỉnh ảnh trong 3 giây và đạt điểm cao hơn Nano Banana 2.1 trong bảng xếp hạng Elo của bên thứ ba. Model hỗ trợ chỉnh sửa bằng mask, chỉ định màu theo mã hex, bounding box, nhất quán đa tham chiếu, và đầu ra tới 16 MP trong dưới 15 giây. Hai chế độ có giá 0,015 USD cho mỗi ảnh 1 MP ở chế độ nhanh và 0,030 USD ở chế độ chất lượng, đã gồm ảnh đầu vào. Công ty cho biết doanh nghiệp có thể mua bản quyền trọng số và tinh chỉnh trên dữ liệu riêng. Model có trong Image Studio và qua API BFL.
+Nguồn: <a href="https://bfl.ai/blog/flux-3-1">bfl.ai</a> · <a href="https://news.ycombinator.com/item?id=50750293">HN</a>
+96 điểm · 25 bình luận</p>
+<h3>Nguyên mẫu Truss nhắm tới phần mềm do agent viết, được kiểm chứng hình thức</h3>
+<p>Bret Taylor công bố Truss, một ngôn ngữ nguyên mẫu với đơn vị nguyên tử là hợp đồng quy định cấu trúc dữ liệu, hàm và các hành vi được kiểm chứng hình thức. Nhà cung cấp triển khai hợp đồng và gửi kèm chứng minh tuân thủ, nên bên dùng chỉ tin vào tuyên bố trong hợp đồng thay vì tự kiểm chứng lại từng nhà cung cấp. Trình biên dịch tạo chứng minh tính đúng đắn và dùng bằng chứng được cung cấp để xác nhận các ràng buộc. Thư viện chuẩn có ví dụ cho sort, SHA-256, đóng khung phản hồi HTTP, giải nén ZIP, chuỗi JSON, CRC-32 và byte buffer. Tác giả nói Truss chỉ là nguyên mẫu và xem nó như gợi ý mở đầu cho thảo luận về nền tảng cho phần mềm do agent viết, không phải một ngôn ngữ hoàn chỉnh.
+Nguồn: <a href="https://github.com/finiteloop/truss">github.com</a> · <a href="https://news.ycombinator.com/item?id=50733838">HN</a>
+129 điểm · 100 bình luận</p>
+<h3>Dwarkesh Patel đề xuất triển khai công khai 90 ngày trước khi dùng cho RSI</h3>
+<p>Dwarkesh Patel đề xuất sửa đổi bài luận về nhịp độ của Dario Amodei: một model phải được triển khai công khai ít nhất 90 ngày trước khi có thể dùng để xây dựng model kế nhiệm. Ông lập luận rằng nếu một model quá nguy hiểm để phát hành, thì dùng nó cho tự cải thiện đệ quy trong data center còn nguy hiểm hơn. Ông cũng dự đoán khoảng cách năng lực giữa model nội bộ và bên ngoài sẽ tăng, dẫn các ước tính bị rò rỉ rằng khoảng một phần ba mức dùng Claude là của chính Anthropic và hơn 70% compute của họ dành cho huấn luyện, thử nghiệm hoặc dùng nội bộ. Bài luận không đưa bằng chứng rằng các lab đã áp dụng chính sách này.
+Nguồn: <a href="https://www.dwarkesh.com/p/no-internal-external-gap">dwarkesh.com</a> · <a href="https://news.ycombinator.com/item?id=50735572">HN</a>
+852 điểm · 554 bình luận</p>
+<h3>Báo cáo Goldman Sachs chỉ ra dấu hiệu sớm AI ảnh hưởng việc làm ở Mỹ</h3>
+<p>Goldman Sachs đang thấy những dấu hiệu đầu tiên của việc AI lấy việc làm của người Mỹ, theo một báo cáo của Yahoo Finance. Không lấy được nội dung bài viết, nên không xác nhận được số liệu, ngành hay khoảng thời gian nào từ tài liệu.
+Nguồn: <a href="https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html">finance.yahoo.com</a> · <a href="https://news.ycombinator.com/item?id=50749819">HN</a>
+103 điểm · 88 bình luận</p>
+<p>Không lấy được toàn bộ nội dung bài viết.</p>
+<hr>
+<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Hacker News AI Community Digest 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-hn-en</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-hn-en</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News AI Community Digest 2026-12-04 Source: Hacker News | 8 stories | Generated: 2026-12-04 00:59 UTC MiniMax releases open-weight M4 model with 2.74T parameters and 1M-token context MiniMax announced MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model with 2.74T total parameters, 66B active per token, and a 1M-token context window. The company says the weights will be released soon. It uses MiniMax Sparse Attention 2 and MFlashKV to offload runtime KV caches to SSDs,...</description>
+      <content:encoded><![CDATA[<h1>Hacker News AI Community Digest 2026-12-04</h1>
+<blockquote>
+<p>Source: <a href="https://news.ycombinator.com/">Hacker News</a> | 8 stories | Generated: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<hr>
+<h3>MiniMax releases open-weight M4 model with 2.74T parameters and 1M-token context</h3>
+<p>MiniMax announced MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model with 2.74T total parameters, 66B active per token, and a 1M-token context window. The company says the weights will be released soon. It uses MiniMax Sparse Attention 2 and MFlashKV to offload runtime KV caches to SSDs, and a scale-out-then-scale-in RL strategy with multi-teacher on-policy distillation. MiniMax claims M4 shows competitive results on long-horizon coding and agentic tasks, and higher throughput than many smaller open-weight models on Ascend 950DT hardware. The material does not give benchmark tables.
+Source: <a href="https://github.com/MiniMax-AI/MiniMax-M4">github.com</a> · <a href="https://news.ycombinator.com/item?id=50747624">HN</a>
+395 points · 144 comments</p>
+<h3>DeepMind agent teams cut quantum circuit costs, verified with Lean</h3>
+<p>Google DeepMind used teams of Gemini 4 agents to improve known quantum algorithms, then proved each result with the Lean theorem prover. The reported results include an 11.8× cost cut for an inertial confinement fusion calculation, an 8× cheaper simulation for a light-sensitive molecule, and a 2.5× improvement for Cytochrome P450, with memory dropping from 481 to 333 qubits. The teams also report a 2.57× speedup for a Grover&#39;s algorithm implementation and 290× for arcsin. DeepMind open-sourced its Lean library, problem specifications, and verified solutions. The limitation: these circuits still need more resources than early error-corrected quantum computers are likely to provide.
+Source: <a href="https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/">deepmind.google</a> · <a href="https://news.ycombinator.com/item?id=50731215">HN</a>
+139 points · 24 comments</p>
+<h3>ext harness lets agents write execution policies, verified before loading</h3>
+<p>Researchers at UT Austin introduced ext, an agent harness inspired by eBPF. Agents write execution policies through typed hooks in a restricted language, and an SMT verifier using Z3 proves each policy satisfies built-in and operator rules before it loads. The harness owns mechanisms and enforces invariants. In early tests, ext reported zero rule violations across over 550 runs, held a $0.30 budget in all six runs of a 1.2M-token incident-log QA task, and scored 199/204 and 204/204 on a 200K-window incident audit where vanilla Sonnet 4.6 aborted both runs. The authors say ext is under active development and code will be released soon.
+Source: <a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/">ut-infraai.github.io</a> · <a href="https://news.ycombinator.com/item?id=50740535">HN</a>
+282 points · 82 comments</p>
+<h3>Black Forest Labs launches FLUX 3.1 Image with 3-second generation</h3>
+<p>Black Forest Labs announced FLUX 3.1 Image, which the company says generates and edits images in 3 seconds and scores above Nano Banana 2.1 in third-party Elo rankings. It supports mask-based editing, hex-code color specification, bounding boxes, multi-reference consistency, and output up to 16 MP in under 15 seconds. Two modes are priced at $0.015 per 1 MP image for fast and $0.030 for quality, input images included. The company says companies can license the weights and fine-tune them on their own data. It is available in Image Studio and through the BFL API.
+Source: <a href="https://bfl.ai/blog/flux-3-1">bfl.ai</a> · <a href="https://news.ycombinator.com/item?id=50750293">HN</a>
+96 points · 25 comments</p>
+<h3>Truss prototype targets formally verified, agent-written software</h3>
+<p>Bret Taylor published Truss, a prototype language whose atomic unit is a contract specifying data structures, functions, and formally verified behaviors. Providers implement contracts and ship a proof of conformance, so clients rely on contract claims instead of re-verifying each provider. The compiler generates a correctness proof and uses supplied evidence to validate bindings. The standard library includes examples for sort, SHA-256, HTTP response framing, ZIP extraction, JSON strings, CRC-32, and byte buffers. The author states Truss is only a prototype and frames it as a conversation starter about platforms for agent-written software, not a finished language.
+Source: <a href="https://github.com/finiteloop/truss">github.com</a> · <a href="https://news.ycombinator.com/item?id=50733838">HN</a>
+129 points · 100 comments</p>
+<h3>Dwarkesh Patel proposes 90-day public deployment before RSI use</h3>
+<p>Dwarkesh Patel proposed an amendment to Dario Amodei&#39;s pacing essay: a model must be publicly deployed for at least 90 days before it can be used to build a successor. He argues that if a model is too dangerous to release, it is more dangerous to use for recursive self-improvement inside a data center. He also predicts the capability gap between internal and external models will grow, citing leaked estimates that roughly a third of Claude usage is Anthropic&#39;s own and over 70% of its compute goes to training, experiments, or internal use. The essay does not present evidence that labs have adopted the policy.
+Source: <a href="https://www.dwarkesh.com/p/no-internal-external-gap">dwarkesh.com</a> · <a href="https://news.ycombinator.com/item?id=50735572">HN</a>
+852 points · 554 comments</p>
+<h3>Goldman Sachs report flags early signs of AI affecting US jobs</h3>
+<p>Goldman Sachs is seeing the first signs of AI taking American jobs, according to a Yahoo Finance report. The article content could not be retrieved, so no figures, sectors, or time period can be confirmed from the material.
+Source: <a href="https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html">finance.yahoo.com</a> · <a href="https://news.ycombinator.com/item?id=50749819">HN</a>
+103 points · 88 comments</p>
+<p>Full article content could not be retrieved.</p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Bản tin AI cộng đồng công nghệ 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-community</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-community</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Bản tin AI từ cộng đồng công nghệ 2026-12-04 Nguồn dữ liệu: Dev.to + Lobste.rs | 5 mục | Tạo lúc: 2026-12-04 00:59 UTC Workflows Đưa cho agent công cụ tính thuế của chính phủ thay vì để model tự nhớ Tác giả nối công cụ tính cải cách chính thức của Receita Federal Brazil vào một MCP server để agent tính CBS, IBS và IS bằng engine của chính phủ thay vì nhớ lại các mức thuế. Server bọc Java API bằng Python và mở ra 11 công cụ, gồm calcular_tributos, consultar_ncm và explicar_erro; agent tự chọn câu...</description>
+      <content:encoded><![CDATA[<h1>Bản tin AI từ cộng đồng công nghệ 2026-12-04</h1>
+<blockquote>
+<p>Nguồn dữ liệu: <a href="https://dev.to/">Dev.to</a> + <a href="https://lobste.rs/">Lobste.rs</a> | 5 mục | Tạo lúc: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<hr>
+<h2>Workflows</h2>
+<h3>Đưa cho agent công cụ tính thuế của chính phủ thay vì để model tự nhớ</h3>
+<p>Tác giả nối công cụ tính cải cách chính thức của Receita Federal Brazil vào một MCP server để agent tính CBS, IBS và IS bằng engine của chính phủ thay vì nhớ lại các mức thuế. Server bọc Java API bằng Python và mở ra 11 công cụ, gồm <code>calcular_tributos</code>, <code>consultar_ncm</code> và <code>explicar_erro</code>; agent tự chọn câu hỏi, còn API quyết định phép tính. Một chi tiết tác giả nhấn mạnh: API trả về HTTP 200 ngay cả khi một mục bị lỗi, nên bên gọi phải đọc <code>estadoItem</code> cho từng mục. Một bài test kiểm tra mục giáo dục cho ra đúng R$ 42,24 tiền CBS. Giới hạn: các mức thuế tham chiếu chỉ có cho năm 2026, Simples Nacional và DANFSe chưa được bao phủ, và dự án không liên kết với Receita Federal.
+Nguồn: <a href="https://dev.to/marlonferreira1800hue/how-i-stopped-an-ai-from-guessing-tax-math-calling-brazils-official-calculator-through-an-mcp-16am">dev.to</a>
+Tương tác: 4 reaction · 2 bình luận · đọc 4 phút</p>
+<h2>Experiments and comparisons</h2>
+<h3>Ghi chú memory cũ không đánh lừa được Claude; code thắng 30 lần</h3>
+<p>Tác giả thử xem một ghi chú dự án cũ (&quot;bỏ số 0 đứng đầu&quot;) có khiến Claude áp dụng quy tắc lỗi thời sau khi một commit sau đó đổi quy tắc hay không. Ba nhóm chạy mỗi nhóm mười lần: không có memory, ghi chú cũ như một hit bình thường, và ghi chú cũ kèm một dòng cảnh báo rằng các file của nó đã thay đổi. Cả ba mươi lần chạy đều đúng theo một quy tắc dừng đã đăng ký trước. Trong repo nhỏ, Claude in ra mọi file và hai commit gần nhất; trong repo mở rộng 180 file, nó tìm kiếm rồi mở đúng file được nêu tên. Tác giả lưu ý cái bẫy có một điểm yếu: quy tắc mới nằm đúng dưới thuật ngữ được tìm. Cảnh báo vẫn được giữ, và sẽ áp dụng cho 488 trong 1.377 bài học có đường dẫn file.
+Nguồn: <a href="https://dev.to/heinrichneb/i-tried-to-trap-my-ai-with-a-stale-memory-it-read-the-code-instead-e42">dev.to</a>
+Tương tác: 7 reaction · 6 bình luận · đọc 7 phút</p>
+<h3>Số token cho 11 cách dựng agent-browser dao động từ 30k đến 2,5M</h3>
+<p>Tác giả chạy cùng ba tác vụ trình duyệt qua mười một phương pháp và đếm token đi vào context, dùng tokenizer công khai của Claude và công thức ảnh chụp chính thức. Với form hai trang 22 trường, ảnh chụp đọc lại 2.480.688 token qua 54 lần gọi; Playwright MCP 318.910; Playwright CLI 92.872; chế độ <code>browse_task</code> của Colibri 29.750. Tác giả nêu các yếu tố chính: số lượt, snapshot đầy đủ sau mỗi lần đổi trang, và số lần thử lại khi lỗi. Công bố: Colibri là MCP server của chính tác giả và các trang test cũng của tác giả, nên kết quả nghiêng về nó; agent được mô phỏng chứ không phải model thật, và các công cụ CLI được nối thành một lệnh shell duy nhất.
+Nguồn: <a href="https://dev.to/t4zxxx1/i-measured-11-ways-to-give-an-ai-agent-a-browser-the-token-bill-ranged-from-30k-to-25m-409l">dev.to</a>
+Tương tác: 4 reaction · 4 bình luận · đọc 5 phút</p>
+<h3>Một giao thức có kiểm soát để test liệu mô tả công cụ tốt hơn có đổi cách chọn không</h3>
+<p>Tác giả công bố một bài đánh giá chạy được, chỉ đổi mô tả công cụ ở cấp cao nhất trong khi giữ nguyên tên, schema đối số, thứ tự và hành vi, để kiểm tra liệu mô tả dài hơn có cải thiện cách agent chọn công cụ không. Nó nhắm vào ba công cụ workflow sự kiện và tám yêu cầu với các lệnh gọi mong đợi rõ ràng, chạy mỗi nhánh ba lần cho mỗi ca, và gồm các contract test loại bỏ mô tả để xác nhận không có gì khác khác biệt. Kết quả không được báo cáo — các trường kết quả đều trống, và các lần chạy trên trình duyệt và nhà cung cấp được đánh dấu là chưa chạy. Tác giả lập luận tám ca tự soạn là mẫu nhỏ, các thao tác ghi bất ngờ cần được chú ý riêng khỏi các thao tác đọc sai, và báo cáo nên kèm phiên bản package được ghim, định danh model và báo cáo thô.
+Nguồn: <a href="https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai">dev.to</a>
+Tương tác: 17 reaction · 11 bình luận · đọc 4 phút</p>
+<h3>MCP lo phần khám phá công cụ, không lo phần cấp quyền, và bản demo che đi khoảng trống đó</h3>
+<p>Tác giả lập luận khả năng tương tác không phải là cấp quyền: một schema công cụ có thể ghi &quot;chỉ Admin&quot; mà không thực thi gì cả. Bốn tình huống minh họa cho thấy khoảng trống — server xác thực một service account thay vì người dùng, model tự điền <code>tenant_id</code> từ hội thoại hoặc từ prompt injection, một token phạm vi rộng đứng sau mọi công cụ, và phê duyệt chỉ là một tin nhắn chat. Tác giả chỉ ra đặc tả MCP, vốn để phần cấp quyền là tùy chọn, yêu cầu server kiểm tra đầu vào công cụ và kiểm soát truy cập, và bảo client coi các annotation là không đáng tin. Cách thực thi được đề xuất là kiểm tra scope, tenant và policy ở phía server từ một session đã xác thực, giữ credential hẹp, và yêu cầu phê duyệt mà model không thể tự cấp cho mình.
+Nguồn: <a href="https://dev.to/cyclopt_dimitrisk/mcp-didnt-give-your-agent-permission-it-gave-it-a-phone-book-41hp">dev.to</a>
+Tương tác: 16 reaction · 4 bình luận · đọc 3 phút</p>
+<hr>
+<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Tech Community AI Digest 2026-12-04</title>
+      <link>https://buhduy256.github.io/agents-radar/#2026-12-04/ai-community-en</link>
+      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-12-04/ai-community-en</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Tech Community AI Digest 2026-12-04 Sources: Dev.to + Lobste.rs | 5 items | Generated: 2026-12-04 00:59 UTC Workflows Giving an agent the government&amp;#39;s tax calculator instead of model memory The author wired Brazil&amp;#39;s official Receita Federal reform calculator into an MCP server so an agent computes CBS, IBS and IS with the government&amp;#39;s engine rather than recalled rates. The server wraps the Java API in Python and exposes 11 tools, including calcular_tributos, consultar_ncm and explica...</description>
+      <content:encoded><![CDATA[<h1>Tech Community AI Digest 2026-12-04</h1>
+<blockquote>
+<p>Sources: <a href="https://dev.to/">Dev.to</a> + <a href="https://lobste.rs/">Lobste.rs</a> | 5 items | Generated: 2026-12-04 00:59 UTC</p>
+</blockquote>
+<hr>
+<h2>Workflows</h2>
+<h3>Giving an agent the government&#39;s tax calculator instead of model memory</h3>
+<p>The author wired Brazil&#39;s official Receita Federal reform calculator into an MCP server so an agent computes CBS, IBS and IS with the government&#39;s engine rather than recalled rates. The server wraps the Java API in Python and exposes 11 tools, including <code>calcular_tributos</code>, <code>consultar_ncm</code> and <code>explicar_erro</code>; agents pick what to ask, the API decides the math. One detail the author highlights: the API returns HTTP 200 even when an item fails, so callers must read <code>estadoItem</code> per item. A test checks the education item produces exactly R$ 42.24 of CBS. Limits: reference rates exist only for 2026, Simples Nacional and DANFSe are not covered, and the project is not affiliated with Receita Federal.
+Source: <a href="https://dev.to/marlonferreira1800hue/how-i-stopped-an-ai-from-guessing-tax-math-calling-brazils-official-calculator-through-an-mcp-16am">dev.to</a>
+Engagement: 4 reactions · 2 comments · 4 min read</p>
+<h2>Experiments and comparisons</h2>
+<h3>Stale memory note did not fool Claude; the code won 30 times</h3>
+<p>The author tested whether a stale project note (&quot;strip leading zeros&quot;) would make Claude apply an outdated rule after a later commit changed it. Three groups ran ten times each: no memory, the stale note as a normal hit, and the stale note with a one-line warning that its files changed. All thirty runs were correct under a pre-registered stop rule. In the small repo Claude printed every file and the last two commits; in the enlarged 180-file repo it searched, opening the named file instead. The author notes the trap had a weakness: the new rule lived under the exact term searched. The warning shipped anyway, and would apply to 488 of 1,377 lessons with file paths.
+Source: <a href="https://dev.to/heinrichneb/i-tried-to-trap-my-ai-with-a-stale-memory-it-read-the-code-instead-e42">dev.to</a>
+Engagement: 7 reactions · 6 comments · 7 min read</p>
+<h3>Token counts for 11 agent-browser setups ranged from 30k to 2.5M</h3>
+<p>The author ran the same three browser tasks through eleven methods and counted tokens entering the context, using Claude&#39;s public tokenizer and the official screenshot formula. On the 22-field two-page form, screenshots re-read 2,480,688 tokens across 54 calls; Playwright MCP 318,910; Playwright CLI 92,872; Colibri&#39;s <code>browse_task</code> mode 29,750. The author states the main drivers: number of turns, full snapshots after page changes, and error retries. Disclosure: Colibri is the author&#39;s own MCP server and the test pages are the author&#39;s, so the results favor it; agents were simulated, not real models, and CLI tools were chained into single shell calls.
+Source: <a href="https://dev.to/t4zxxx1/i-measured-11-ways-to-give-an-ai-agent-a-browser-the-token-bill-ranged-from-30k-to-25m-409l">dev.to</a>
+Engagement: 4 reactions · 4 comments · 5 min read</p>
+<h3>A controlled protocol for testing whether better tool descriptions change selection</h3>
+<p>The author published a runnable evaluation that changes only top-level tool descriptions while holding names, argument schemas, ordering and behavior constant, to check whether longer descriptions improve an agent&#39;s tool selection. It targets three event-workflow tools and eight requests with explicit expected calls, runs each arm three times per case, and includes contract tests that strip descriptions to confirm nothing else differs. Results are not reported — the result fields are empty, and browser and provider runs are marked as not run. The author argues eight authored cases are a small sample, unexpected writes deserve separate attention from wrong reads, and reports should include pinned package version, model identifier and raw reports.
+Source: <a href="https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai">dev.to</a>
+Engagement: 17 reactions · 11 comments · 4 min read</p>
+<h3>MCP handles discovery, not authorization, and the demo hides the gap</h3>
+<p>The author argues interoperability is not authorization: a tool schema can say &quot;Admins only&quot; without enforcing anything. Four illustrative scenarios show the gap — the server authenticates a service account rather than the user, the model fills in <code>tenant_id</code> from conversation or a prompt injection, one broadly scoped token backs every tool, and approval is just a chat message. The author points to the MCP specification, which makes authorization optional, requires servers to validate tool inputs and access controls, and tells clients to treat annotations as untrusted. The suggested enforcement checks scopes, tenant and policy server-side from a verified session, keeps credentials narrow, and requires approval the model cannot grant itself.
+Source: <a href="https://dev.to/cyclopt_dimitrisk/mcp-didnt-give-your-agent-permission-it-gave-it-a-phone-book-41hp">dev.to</a>
+Engagement: 16 reactions · 4 comments · 3 min read</p>
+<hr>
+<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Bản tin cộng đồng công cụ AI CLI 2026-12-03</title>
       <link>https://buhduy256.github.io/agents-radar/#2026-12-03/ai-cli</link>
@@ -1431,718 +2095,6 @@ Engagement: 12 reactions · 1 comments · 9 min read</p>
 <p>Microsoft Research and UC Berkeley released TokenEconomizer, a plugin that leaves the coding agent unchanged and learns from a repository&#39;s past sessions. It injects confirmed micro-skills at session start, prunes tools earlier sessions never used, and redirects an agent once when it repeats the same failure. The authors report 18.4% to 30.9% lower mean cost across five agent and model combinations on 277 SWE-Bench tasks, per the article. As of 1 December 2026 it has 8,284 stars, is MIT-licensed, latest release v0.1.0 from 26 October 2026, and works with Claude Code, Codex, Copilot CLI and Pi. Learned data stays on your machine.
 Source: <a href="https://dev.to/alexr/tokeneconomizer-cheaper-coding-agents-that-learn-from-past-sessions-37dm">dev.to</a>
 Engagement: 5 reactions · 0 comments · 2 min read</p>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Bản tin cộng đồng công cụ AI CLI 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-cli</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-cli</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Bản tin cộng đồng công cụ AI CLI 2026-11-30 Tạo lúc: 2026-11-30 07:58 UTC | Công cụ theo dõi: 7 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills Báo cáo chi tiết từng công cụ Claude Code — anthropics/claude-code Điểm nóng cộng đồng Claude Code Skills Nguồn dữ liệu: anthropics/skills Kỹ năng đang xử lý tính đến 2026-11-30 mcp-builder — sửa lỗi import client mcp&amp;gt;=2 (PR #1742, đang mở) Sửa connections.py để mcp-builder hoạt động với mcp&amp;gt;=2.0.0, t...</description>
-      <content:encoded><![CDATA[<h1>Bản tin cộng đồng công cụ AI CLI 2026-11-30</h1>
-<blockquote>
-<p>Tạo lúc: 2026-11-30 07:58 UTC | Công cụ theo dõi: 7</p>
-</blockquote>
-<ul>
-<li><a href="https://github.com/anthropics/claude-code">Claude Code</a></li>
-<li><a href="https://github.com/openai/codex">OpenAI Codex</a></li>
-<li><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></li>
-<li><a href="https://github.com/github/copilot-cli">GitHub Copilot CLI</a></li>
-<li><a href="https://github.com/anomalyco/opencode">OpenCode</a></li>
-<li><a href="https://github.com/earendil-works/pi">Pi</a></li>
-<li><a href="https://github.com/QwenLM/qwen-code">Qwen Code</a></li>
-<li><a href="https://github.com/anthropics/skills">Claude Code Skills</a></li>
-</ul>
-<hr>
-<h2>Báo cáo chi tiết từng công cụ</h2>
-<details>
-<summary><strong>Claude Code</strong> — <a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></summary>
-
-<h2>Điểm nóng cộng đồng Claude Code Skills</h2>
-<blockquote>
-<p>Nguồn dữ liệu: <a href="https://github.com/anthropics/skills">anthropics/skills</a></p>
-</blockquote>
-<p><strong>Kỹ năng đang xử lý tính đến 2026-11-30</strong></p>
-<p><strong>mcp-builder — sửa lỗi import client mcp&gt;=2</strong> (PR #1742, đang mở)
-Sửa <code>connections.py</code> để <code>mcp-builder</code> hoạt động với <code>mcp&gt;=2.0.0</code>, trong đó <code>streamablehttp_client</code> được đổi tên thành <code>streamable_http_client</code> và các HTTP header tùy chỉnh chuyển sang <code>create_mcp_http_client</code>. Dùng bản này nếu bạn chạy skill MCP builder với MCP SDK gần đây; tác giả cho biết nó khắc phục issue #1668.</p>
-<p><strong>skill-creator — sửa trigger-eval và Windows</strong> (PR #1298, đang mở)
-Cô lập từng probe lệnh theo worker, thay thế các lần đọc pipe <code>select()</code> bị lỗi trên Windows, và ngăn các công cụ không liên quan làm hỏng quá trình quét. Bản này cũng tách lỗi runtime khỏi trường hợp thực sự không kích hoạt — tác giả nói nếu không tách thì các ví dụ âm tính bị tính là đạt và làm lệch điểm tối ưu.</p>
-<p><strong>docx — timeout LibreOffice giờ báo thành lỗi</strong> (PR #1792, đang mở)
-<code>accept_changes.py</code> trả về lỗi khi <code>soffice</code> hết thời gian chờ, và chỉ báo thành công sau khi kiểm tra DOCX đầu ra không còn dấu revision <code>w:ins</code>, <code>w:del</code>, <code>w:moveFrom</code> hay <code>w:moveTo</code>. Dùng khi bạn cần chắc rằng việc chấp nhận tracked changes đã thực sự hoàn tất.</p>
-<p><strong>Yêu cầu đang mở</strong></p>
-<p>Các skill cộng đồng đang được công bố dưới namespace <code>anthropic/</code> và mạo danh skill chính thức. Một người dùng (issue #492, 46 bình luận) lập luận rằng điều này khiến người ta cấp quyền nâng cao cho những skill họ tưởng là của bên thứ nhất.</p>
-<hr>
-<p><strong>Có gì thay đổi</strong></p>
-<p>Không có bản phát hành nào trong 24 giờ qua. Một bản sửa đang được đề xuất: PR #65344 sửa lỗi <code>return</code> quá sớm trong <code>markStale()</code> của <code>scripts/sweep.ts</code> khiến phân trang dừng sớm, và thêm cờ <code>--debug</code> cho <code>scripts/auto-close-duplicates.ts</code>. PR này đang mở, chưa được hợp nhất.</p>
-<p>Issue #52517 (khối mã Mermaid không hiển thị trong tab Claude Code của ứng dụng Desktop) đã đóng vào 2026-11-30 sau 23 bình luận.</p>
-<p><strong>Đáng chú ý</strong></p>
-<p>Bypass permissions không còn bỏ qua mọi lời nhắc: từ 2026-10-20, <code>mcp__ccd_session__start_session</code> vẫn hiện &quot;Allow Claude to start the session?&quot; ngay cả ở chế độ Bypass, nên <code>own_initiative</code> cần hai lần phê duyệt (issue #103832, đang mở, 18 bình luận).</p>
-<p>Chế độ Auto đã bỏ sót <code>git reset --hard</code> khi lệnh này nằm ở dòng thứ ba của một lệnh Bash nhiều dòng, để nó chạy mà không cần xác nhận và xóa mất các thay đổi chưa commit (issue #97881, đang mở, có bước tái hiện).</p>
-<p>Trên Windows, dán vào prompt không có tác dụng kể từ 2.1.317 (issue #106960, đang mở, lỗi hồi quy).</p>
-</details>
-
-<details>
-<summary><strong>OpenAI Codex</strong> — <a href="https://github.com/openai/codex">openai/codex</a></summary>
-
-<p><strong>Đã thay đổi gì</strong></p>
-<p>Không có bản phát hành nào trong 24 giờ qua. Các PR được hợp nhất hoặc đóng vào ngày 2026-11-30 là những thay đổi cụ thể duy nhất:</p>
-<ul>
-<li><strong>Tùy chọn TUI giờ tải từ các lớp cấu hình.</strong> PR <a href="https://github.com/openai/codex/pull/64650">#64650</a> và <a href="https://github.com/openai/codex/pull/64645">#64645</a> ngừng suy ra <code>LocalSettings</code> từ <code>Config</code> lõi và tải lại chúng từ các lớp hiệu lực trong khi giữ nguyên bản ghi. Quan trọng nếu bạn sửa cấu hình giữa phiên và mong TUI nhận thay đổi.</li>
-<li><strong>TUI Git diff ngừng bỏ sót các file chưa được theo dõi.</strong> PR <a href="https://github.com/openai/codex/pull/64616">#64616</a> đọc các đường dẫn phân tách bằng NUL từ <code>git ls-files</code>, khắc phục việc bỏ sót khi Git trích dẫn tên file hoặc tên có khoảng trắng đầu/cuối. Quan trọng khi xem lại công việc chưa được theo dõi trước khi commit.</li>
-<li><strong>Các helper HTTP header của MCP có thể nhận các biến môi trường được chọn.</strong> PR <a href="https://github.com/openai/codex/pull/64672">#64672</a> cho phép một helper đọc một thiết lập của máy chủ như <code>HTTPS_PROXY</code> trong khi phần còn lại của môi trường vẫn bị hạn chế. Quan trọng với các máy chủ MCP cục bộ đi qua proxy.</li>
-</ul>
-<p><strong>Đáng chú ý</strong></p>
-<ul>
-<li>Codex desktop trên Windows mất các bộ chọn quyền và vị trí thực thi trong các cuộc trò chuyện ChatGPT Work mới, và mức suy luận Max biến mất (<a href="https://github.com/openai/codex/issues/62943">#62943</a>, 46 bình luận). Không có bản sửa trong dữ liệu.</li>
-<li>Codex CLI 0.171.0 bỏ qua <code>file_opener</code>, nên các liên kết file cục bộ mở trong trình xem thanh bên thay vì ứng dụng OS của bạn (<a href="https://github.com/openai/codex/issues/62732">#62732</a>). Đang mở.</li>
-<li>Các yêu cầu lấy mẫu của Codex desktop trả về HTTP 200 rồi đóng với &quot;Selected model is at capacity&quot;, sau đó thử lại trong khoảng 300 giây (<a href="https://github.com/openai/codex/issues/64598">#64598</a>). Đang mở.</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>Gemini CLI</strong> — <a href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a></summary>
-
-<p><strong>Có gì thay đổi</strong></p>
-<p>Không có bản phát hành nào trong 24 giờ qua, nên chưa có gì được ship. Ba bản sửa đang trong quá trình phát triển:</p>
-<ul>
-<li>PR #30521 sửa chế độ headless <code>--output-format stream-json</code>, nơi một <code>run_shell_command</code> thất bại được phát ra dưới dạng <code>tool_result</code> với <code>&quot;status&quot;: &quot;success&quot;</code> và không có exit code. Các script tiêu thụ stream-json nhờ đó có thể phát hiện lỗi shell. Chưa được merge.</li>
-<li>PR #30504 chuyển tiếp <code>setProtocolVersion</code> và <code>sessionId</code> từ <code>McpComplianceTransport</code>, để các request MCP mang theo header <code>MCP-Protocol-Version</code>. Không có nó, các MCP server stateless từ chối các request sau.</li>
-<li>PR #30551 sửa <code>safeJsonStringify</code>, vốn giữ mọi object đã ghé thăm trong một <code>WeakSet</code> toàn cục và làm mất các tham chiếu chia sẻ không vòng. Điều này ảnh hưởng đến các metrics OpenTelemetry dùng mảng được tái sử dụng.</li>
-</ul>
-<p><strong>Đáng chú ý</strong></p>
-<ul>
-<li>Issue #22323 (14 bình luận): <code>codebase_investigator</code> báo cáo <code>status: &quot;success&quot;</code> và <code>Termination Reason: &quot;GOAL&quot;</code> sau khi chạm MAX_TURNS. Các script phân tích status đó không thể phân biệt thành công với bị ngắt. Đang mở, gắn tag <code>status/need-retesting</code>.</li>
-<li>Issue #21409 (8 bình luận, 8 👍): agent tổng quát bị treo vô thời hạn ở các tác vụ đơn giản như tạo thư mục. Không có bản sửa trong dữ liệu.</li>
-<li>Issue #20079: một file subagent trong <code>~/.gemini/agents/</code> bị bỏ qua nếu nó là symlink.</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>GitHub Copilot CLI</strong> — <a href="https://github.com/github/copilot-cli">github/copilot-cli</a></summary>
-
-<p><strong>Có gì thay đổi</strong></p>
-<p>Không có bản phát hành hay pull request nào trong 24 giờ qua, nên hôm nay không có hành vi mới nào để áp dụng.</p>
-<p><strong>Đáng chú ý</strong></p>
-<ul>
-<li><p><strong>Lỗi updater trên GHE.com (#5571, đang mở, 3 bình luận).</strong> Trên Windows PowerShell với GitHub Enterprise Cloud tại host <code>*.ghe.com</code>, updater báo lỗi &quot;GitHub credential owner did not provide a token.&quot; Lỗi tái hiện trên CLI 1.0.115-4, -7 và -8. Cách xử lý tạm của tác giả là thêm một GitHub credential.</p>
-</li>
-<li><p><strong>Drive MCP OAuth không được gắn (#3838, đang mở, 13 bình luận).</strong> Drive MCP kết nối được và luồng OAuth trên trình duyệt báo thành công, nhưng các lệnh gọi tool vẫn lỗi với thông báo &quot;missing required authentication credential.&quot; Được báo cáo trên CLI 1.0.63 qua Homebrew. Dữ liệu không nêu cách khắc phục.</p>
-</li>
-<li><p><strong>Subagent chạy nền bị kẹt (#4850, đang mở, 3 bình luận).</strong> Một subagent review chạy nền vẫn ở trạng thái đang chạy sau hơn 15 phút với 100 lệnh gọi tool đã hoàn tất, và phiên cha không bao giờ nhận được kết quả. Dữ liệu không nêu cách khắc phục.</p>
-</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>OpenCode</strong> — <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></summary>
-
-<p><strong>Những gì đã thay đổi</strong></p>
-<p>OpenCode v2.4.3 bổ sung Desktop Automations: mở Automations từ sidebar hoặc Home để xem các automation chạy theo lịch và theo sự kiện trên các server, xem mỗi automation đánh thức session nào, và tạm dừng, tiếp tục hoặc xóa chúng.</p>
-<p>Đề xuất: PR #66366 thêm <code>experimental.stream_delta_interval_ms</code> để bạn đặt khoảng thời gian gom lô giữa các sự kiện <code>session.text.delta</code> được phát ra.</p>
-<p>Đề xuất: PR #67282 lưu các nút bật/tắt kích hoạt plugin từ <code>/plugins</code> vào cấu hình TUI, để plugin đã tắt vẫn tắt.</p>
-<p><strong>Đáng chú ý</strong></p>
-<p>Kiểm tra quyền không nhất quán: issue #56288 (6 bình luận, đã tái hiện) báo cáo rằng quy tắc &quot;ask&quot; của <code>external_directory</code> áp dụng cho các công cụ file nhưng không áp dụng cho <code>shell</code>.</p>
-<p>Prompt caching hỏng sau khi reload vị trí: issue #67116 (4 bình luận) báo cáo rằng các request cho model do plugin cung cấp vẫn tiếp tục resolve về SDK của thế hệ plugin đã bị hủy. Dữ liệu chưa có bản sửa.</p>
-<p>Desktop Browser trên Windows 11 nhấp nháy rồi chuyển đen: issue #67283 (4 bình luận). Dữ liệu chưa có bản sửa.</p>
-</details>
-
-<details>
-<summary><strong>Pi</strong> — <a href="https://github.com/earendil-works/pi">earendil-works/pi</a></summary>
-
-<p><strong>Thay đổi gì</strong></p>
-<p>Không có bản phát hành nào trong 24 giờ qua, nên đây là các bản sửa đang trong quá trình xử lý.</p>
-<ul>
-<li>PR #12677 sửa lỗi trường nhập liệu được điền sẵn đặt con trỏ trước văn bản. <code>/model son</code> giờ mở ra với con trỏ sau <code>son</code>, nên gõ <code>net</code> cho ra <code>sonnet</code> thay vì <code>netson</code>. PR này đóng issue #12676.</li>
-<li>PR #12673 cho phép script codemode ghi đè <code>tools</code> và <code>console</code> như các biến toàn cục khác, loại bỏ lỗi cú pháp <code>invalid redefinition of parameter name</code> từ một <code>const tools</code> ở cấp cao nhất. Đóng issue #11226. PR đó đã đóng và chưa được phát hành.</li>
-<li>Issue #5366, hỗ trợ xóa nhánh trong <code>/tree</code> bằng <code>shift-d</code>, đã đóng.</li>
-</ul>
-<p><strong>Đáng chú ý</strong></p>
-<ul>
-<li>Auto-compaction thất bại có thể tiếp tục công việc và thử lại vô hạn, chạm giới hạn đầu ra 128k của model mỗi chu kỳ (issue #12483, p0, đang mở). Người báo cáo nói nó tiếp tục cho đến khi bị dừng thủ công. Không có bản sửa trong dữ liệu.</li>
-<li>Dán đầu ra ANSI để lại các chuỗi escape trong prompt, và một bracketed paste không kết thúc làm kẹt editor khiến Ctrl+C ngừng phản hồi (issue #11383, đang mở). Ảnh hưởng đến người dùng <code>pi-tui</code> 1.4.0. Không có bản sửa trong dữ liệu.</li>
-<li>Tài liệu về <code>allowed-tools</code> của skill không giải thích định dạng hay liệu các công cụ MCP có được hỗ trợ không (issue #12675, đã đóng).</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>Qwen Code</strong> — <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></summary>
-
-<p><strong>Những gì đã thay đổi</strong></p>
-<ul>
-<li><p><strong>Phát hành v0.29.1</strong>, ghi chú phát hành đề cập thay đổi ở Hosted Harness: Session giờ có thể được nhận qua work poll thay vì xếp vòng tròn. Cài đặt này là tùy chọn và mặc định tắt (<a href="https://github.com/QwenLM/qwen-code/pull/18592">#18592</a>, <a href="https://github.com/QwenLM/qwen-code/pull/18624">#18624</a>). Đã lên lịch trong v0.29.0-nightly.20261129.d038c00f và desktop-v0.29.1; SDK TypeScript v0.1.41 đóng gói CLI 0.29.1.</p>
-</li>
-<li><p><strong>Đề xuất, chưa phát hành:</strong> pull scheduling cho Hosted Harness vẫn đang phát triển (<a href="https://github.com/QwenLM/qwen-code/issues/18514">#18514</a>, <a href="https://github.com/QwenLM/qwen-code/pull/18722">#18722</a>). <a href="https://github.com/QwenLM/qwen-code/pull/18705">#18705</a> khiến các Turn được giữ bằng pull không cần stream nhưng lưu ý chưa có bản triển khai nào đánh dấu placement là pull-held, nên hành vi không đổi.</p>
-</li>
-</ul>
-<p><strong>Đáng chú ý</strong></p>
-<ul>
-<li><p>Trình chọn model <code>/advisor</code> làm hỏng <code>advisorModel</code> trong <code>settings.json</code> trên 0.28.7 — ghi <code>&quot;openai:&lt;model&gt;\u0000https://...&quot;</code>, một null byte kèm URL, khiến advisor không khởi tạo được (<a href="https://github.com/QwenLM/qwen-code/issues/18562">#18562</a>). Đang mở, 5 bình luận, dữ liệu chưa có bản sửa.</p>
-</li>
-<li><p>Dọn worktree của subagent xóa luôn các file gitignore: <code>reports/result.csv</code> của một subagent foreground biến mất cùng worktree và branch sau khi thành công (<a href="https://github.com/QwenLM/qwen-code/issues/18651">#18651</a>). Đang mở, 5 bình luận.</p>
-</li>
-<li><p>Chế độ auto chỉ hiện một hộp thoại phê duyệt cho một lô subagent chạy song song; phần còn lại bị bỏ rơi và làm lô đó đứng (<a href="https://github.com/QwenLM/qwen-code/issues/17332">#17332</a>). Đang mở, P1, 4 bình luận.</p>
-</li>
-</ul>
-</details>
-
-<hr>
-<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI CLI Tools Digest 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-cli-en</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-cli-en</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI CLI Tools Community Digest 2026-11-30 Generated: 2026-11-30 07:58 UTC | Tools covered: 7 Claude Code OpenAI Codex Gemini CLI GitHub Copilot CLI OpenCode Pi Qwen Code Claude Code Skills Per-Tool Reports Claude Code — anthropics/claude-code Claude Code Skills Highlights Source: anthropics/skills Skills in flight as of 2026-11-30 mcp-builder — fix for mcp&amp;gt;=2 client imports (PR #1742, open) Repairs connections.py so mcp-builder works with mcp&amp;gt;=2.0.0, where streamablehttp_client was renamed ...</description>
-      <content:encoded><![CDATA[<h1>AI CLI Tools Community Digest 2026-11-30</h1>
-<blockquote>
-<p>Generated: 2026-11-30 07:58 UTC | Tools covered: 7</p>
-</blockquote>
-<ul>
-<li><a href="https://github.com/anthropics/claude-code">Claude Code</a></li>
-<li><a href="https://github.com/openai/codex">OpenAI Codex</a></li>
-<li><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></li>
-<li><a href="https://github.com/github/copilot-cli">GitHub Copilot CLI</a></li>
-<li><a href="https://github.com/anomalyco/opencode">OpenCode</a></li>
-<li><a href="https://github.com/earendil-works/pi">Pi</a></li>
-<li><a href="https://github.com/QwenLM/qwen-code">Qwen Code</a></li>
-<li><a href="https://github.com/anthropics/skills">Claude Code Skills</a></li>
-</ul>
-<hr>
-<h2>Per-Tool Reports</h2>
-<details>
-<summary><strong>Claude Code</strong> — <a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></summary>
-
-<h2>Claude Code Skills Highlights</h2>
-<blockquote>
-<p>Source: <a href="https://github.com/anthropics/skills">anthropics/skills</a></p>
-</blockquote>
-<p><strong>Skills in flight as of 2026-11-30</strong></p>
-<p><strong>mcp-builder — fix for mcp&gt;=2 client imports</strong> (PR #1742, open)
-Repairs <code>connections.py</code> so <code>mcp-builder</code> works with <code>mcp&gt;=2.0.0</code>, where <code>streamablehttp_client</code> was renamed to <code>streamable_http_client</code> and custom HTTP headers moved to <code>create_mcp_http_client</code>. Reach for it if you use the MCP builder skill against a recent MCP SDK; the author reports it fixes issue #1668.</p>
-<p><strong>skill-creator — trigger-eval and Windows fixes</strong> (PR #1298, open)
-Isolates per-worker command probes, replaces failing <code>select()</code> pipe reads on Windows, and stops unrelated tools from aborting the scan. It also separates runtime failures from genuine non-triggers, which the author says otherwise passes negative examples and skews optimization scores.</p>
-<p><strong>docx — LibreOffice timeout now reported as an error</strong> (PR #1792, open)
-<code>accept_changes.py</code> returns an error when <code>soffice</code> times out and only reports success after verifying the output DOCX has no leftover <code>w:ins</code>, <code>w:del</code>, <code>w:moveFrom</code> or <code>w:moveTo</code> revision marks. Use it when you need to trust that accepting tracked changes actually completed.</p>
-<p><strong>Open requests</strong></p>
-<p>Community skills are being published under the <code>anthropic/</code> namespace and impersonating official skills, which one user (issue #492, 46 comments) argues lets people grant elevated permissions to skills they believe are first-party.</p>
-<hr>
-<p><strong>What changed</strong></p>
-<p>No releases shipped in the last 24 hours. One fix is proposed: PR #65344 corrects a premature <code>return</code> in <code>scripts/sweep.ts</code>&#39;s <code>markStale()</code> that stopped pagination early, and adds a <code>--debug</code> flag to <code>scripts/auto-close-duplicates.ts</code>. It is open, not merged.</p>
-<p>Issue #52517 (Mermaid code blocks not rendering in the Claude Code tab of the Desktop app) was closed on 2026-11-30 after 23 comments.</p>
-<p><strong>Worth knowing</strong></p>
-<p>Bypass permissions no longer skips every prompt: since 2026-10-20, <code>mcp__ccd_session__start_session</code> raises &quot;Allow Claude to start the session?&quot; even in Bypass mode, so <code>own_initiative</code> needs two approvals (issue #103832, open, 18 comments).</p>
-<p>Auto mode missed <code>git reset --hard</code> when it appeared on the third line of a multi-line Bash command, letting it run without confirmation and discard uncommitted changes (issue #97881, open, has repro).</p>
-<p>On Windows, pasting into the prompt does nothing since 2.1.317 (issue #106960, open, regression).</p>
-</details>
-
-<details>
-<summary><strong>OpenAI Codex</strong> — <a href="https://github.com/openai/codex">openai/codex</a></summary>
-
-<p><strong>What changed</strong></p>
-<p>No releases shipped in the last 24h. Merged or closed PRs on 2026-11-30 are the only concrete changes:</p>
-<ul>
-<li><strong>TUI preferences now load from configuration layers.</strong> PR <a href="https://github.com/openai/codex/pull/64650">#64650</a> and <a href="https://github.com/openai/codex/pull/64645">#64645</a> stop deriving <code>LocalSettings</code> from core <code>Config</code> and reload them from the effective layers while preserving the transcript. Matters if you edit config mid-session and expect the TUI to pick it up.</li>
-<li><strong>TUI Git diff stops dropping untracked files.</strong> PR <a href="https://github.com/openai/codex/pull/64616">#64616</a> reads NUL-delimited paths from <code>git ls-files</code>, fixing omissions when Git quotes filenames or names have leading/trailing whitespace. Matters when reviewing untracked work before a commit.</li>
-<li><strong>MCP HTTP header helpers can receive selected env vars.</strong> PR <a href="https://github.com/openai/codex/pull/64672">#64672</a> lets a helper read a host setting such as <code>HTTPS_PROXY</code> while the rest of the environment stays restricted. Matters for proxied local MCP servers.</li>
-</ul>
-<p><strong>Worth knowing</strong></p>
-<ul>
-<li>Windows Codex desktop loses the permission and execution-location selectors in new ChatGPT Work conversations, and Max reasoning effort disappears (<a href="https://github.com/openai/codex/issues/62943">#62943</a>, 46 comments). No fix in the data.</li>
-<li>Codex CLI 0.171.0 ignores <code>file_opener</code>, so local file links open in the sidebar viewer instead of your OS app (<a href="https://github.com/openai/codex/issues/62732">#62732</a>). Open.</li>
-<li>Codex desktop sampling requests return HTTP 200 then close with &quot;Selected model is at capacity&quot;, followed by ~300s retries (<a href="https://github.com/openai/codex/issues/64598">#64598</a>). Open.</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>Gemini CLI</strong> — <a href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a></summary>
-
-<p><strong>What changed</strong></p>
-<p>No releases in the last 24h, so nothing is shipped. Three fixes are in development:</p>
-<ul>
-<li>PR #30521 fixes headless <code>--output-format stream-json</code> mode, where a failed <code>run_shell_command</code> was emitted as <code>tool_result</code> with <code>&quot;status&quot;: &quot;success&quot;</code> and no exit code. Scripts consuming stream-json can then detect shell failures. Not merged yet.</li>
-<li>PR #30504 forwards <code>setProtocolVersion</code> and <code>sessionId</code> from <code>McpComplianceTransport</code>, so MCP requests carry the <code>MCP-Protocol-Version</code> header. Without it, stateless MCP servers rejected later requests.</li>
-<li>PR #30551 fixes <code>safeJsonStringify</code>, which kept every visited object in a global <code>WeakSet</code> and dropped shared non-circular references. This affected OpenTelemetry metrics with reused arrays.</li>
-</ul>
-<p><strong>Worth knowing</strong></p>
-<ul>
-<li>Issue #22323 (14 comments): <code>codebase_investigator</code> reports <code>status: &quot;success&quot;</code> and <code>Termination Reason: &quot;GOAL&quot;</code> after hitting MAX_TURNS. Scripts parsing that status can&#39;t tell success from interruption. Open, tagged <code>status/need-retesting</code>.</li>
-<li>Issue #21409 (8 comments, 8 👍): the generalist agent hangs indefinitely on simple tasks like folder creation. No fix in the data.</li>
-<li>Issue #20079: a subagent file under <code>~/.gemini/agents/</code> is ignored if it&#39;s a symlink.</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>GitHub Copilot CLI</strong> — <a href="https://github.com/github/copilot-cli">github/copilot-cli</a></summary>
-
-<p><strong>What changed</strong></p>
-<p>No releases or pull requests landed in the last 24 hours, so there is no new behavior to adopt today.</p>
-<p><strong>Worth knowing</strong></p>
-<ul>
-<li><p><strong>GHE.com updater failures (#5571, open, 3 comments).</strong> On Windows PowerShell with GitHub Enterprise Cloud on a <code>*.ghe.com</code> host, the updater fails with &quot;GitHub credential owner did not provide a token.&quot; It reproduced on CLI 1.0.115-4, -7, and -8. The author&#39;s workaround is to add a GitHub credential.</p>
-</li>
-<li><p><strong>Drive MCP OAuth not attached (#3838, open, 13 comments).</strong> Drive MCP connects and the OAuth browser flow reports success, but tool calls still fail with &quot;missing required authentication credential.&quot; Reported on CLI 1.0.63 via Homebrew. No fix is stated in the data.</p>
-</li>
-<li><p><strong>Background subagent stuck running (#4850, open, 3 comments).</strong> A background review subagent stayed marked running past 15 minutes at 100 completed tool calls, and the parent session never received a result. No fix is stated in the data.</p>
-</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>OpenCode</strong> — <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></summary>
-
-<p><strong>What changed</strong></p>
-<p>OpenCode v2.4.3 adds Desktop Automations: open Automations from the sidebar or Home to see scheduled and event-driven automations across servers, see which session each wakes, and pause, resume, or delete them.</p>
-<p>Proposed: PR #66366 adds <code>experimental.stream_delta_interval_ms</code> so you can set the batch window between published <code>session.text.delta</code> events.</p>
-<p>Proposed: PR #67282 persists plugin activation toggles from <code>/plugins</code> in the TUI config, so disabled plugins stay disabled.</p>
-<p><strong>Worth knowing</strong></p>
-<p>Permission checks are inconsistent: issue #56288 (6 comments, reproduced) reports the <code>external_directory</code> &quot;ask&quot; rule applies to file tools but not <code>shell</code>.</p>
-<p>Prompt caching breaks after a location reload: issue #67116 (4 comments) reports requests for a plugin-provided model keep resolving to the disposed plugin generation&#39;s SDK. No fix in the data.</p>
-<p>Desktop Browser on Windows 11 flashes then goes black: issue #67283 (4 comments). No fix in the data.</p>
-</details>
-
-<details>
-<summary><strong>Pi</strong> — <a href="https://github.com/earendil-works/pi">earendil-works/pi</a></summary>
-
-<p><strong>What changed</strong></p>
-<p>No releases in the last 24h, so these are in‑flight fixes.</p>
-<ul>
-<li>PR #12677 fixes prefilled input fields placing the cursor before the text. <code>/model son</code> now opens with the cursor after <code>son</code>, so typing <code>net</code> gives <code>sonnet</code> instead of <code>netson</code>. This closes issue #12676.</li>
-<li>PR #12673 lets codemode scripts shadow <code>tools</code> and <code>console</code> like other globals, removing the <code>invalid redefinition of parameter name</code> syntax error from a top‑level <code>const tools</code>. Closes issue #11226. That PR is closed and not yet released.</li>
-<li>Issue #5366, supporting branch deletion in <code>/tree</code> with <code>shift-d</code>, is closed.</li>
-</ul>
-<p><strong>Worth knowing</strong></p>
-<ul>
-<li>Failed auto‑compaction can resume work and retry indefinitely, hitting the model&#39;s 128k output limit each cycle (issue #12483, p0, open). The reporter says it continued until manually stopped. No fix in the data.</li>
-<li>Pasting ANSI output leaves escape sequences in the prompt, and an unterminated bracketed paste wedges the editor so Ctrl+C stops responding (issue #11383, open). Affects <code>pi-tui</code> 1.4.0 users. No fix in the data.</li>
-<li>Skill <code>allowed-tools</code> documentation doesn&#39;t explain the format or whether MCP tools are supported (issue #12675, closed).</li>
-</ul>
-</details>
-
-<details>
-<summary><strong>Qwen Code</strong> — <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a></summary>
-
-<p><strong>What changed</strong></p>
-<ul>
-<li><p><strong>v0.29.1 released</strong>, with the release notes referencing a Hosted Harness change: Sessions can now be claimed over a work poll instead of round-robin placement. The setting is opt-in and off by default (<a href="https://github.com/QwenLM/qwen-code/pull/18592">#18592</a>, <a href="https://github.com/QwenLM/qwen-code/pull/18624">#18624</a>). Scheduled in v0.29.0-nightly.20261129.d038c00f and desktop-v0.29.1; SDK TypeScript v0.1.41 bundles CLI 0.29.1.</p>
-</li>
-<li><p><strong>Proposed, not released:</strong> pull scheduling for the Hosted Harness is still in development (<a href="https://github.com/QwenLM/qwen-code/issues/18514">#18514</a>, <a href="https://github.com/QwenLM/qwen-code/pull/18722">#18722</a>). <a href="https://github.com/QwenLM/qwen-code/pull/18705">#18705</a> makes pull-held Turns stream-free but notes no deployment marks a placement pull-held yet, so behavior is unchanged.</p>
-</li>
-</ul>
-<p><strong>Worth knowing</strong></p>
-<ul>
-<li><p><code>/advisor</code> model picker corrupts <code>advisorModel</code> in <code>settings.json</code> on 0.28.7 — writes <code>&quot;openai:&lt;model&gt;\u0000https://...&quot;</code>, a null byte plus URL, preventing advisor initialization (<a href="https://github.com/QwenLM/qwen-code/issues/18562">#18562</a>). Open, 5 comments, no fix in the data.</p>
-</li>
-<li><p>Subagent worktree cleanup deletes gitignored deliverables: a foreground subagent&#39;s <code>reports/result.csv</code> disappeared with the worktree and branch after success (<a href="https://github.com/QwenLM/qwen-code/issues/18651">#18651</a>). Open, 5 comments.</p>
-</li>
-<li><p>Auto mode renders only one approval dialog for a parallel subagent batch; the rest orphan and freeze the batch (<a href="https://github.com/QwenLM/qwen-code/issues/17332">#17332</a>). Open, P1, 4 comments.</p>
-</li>
-</ul>
-</details>
-
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Xu hướng mã nguồn mở AI 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-trending</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-trending</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Xu hướng mã nguồn mở AI 2026-11-30 Nguồn dữ liệu: GitHub Trending + GitHub Search API | Tạo lúc: 2026-11-30 07:58 UTC Project Lang Stars (total / today) What it does / when to use it obra/superpowers Shell 0 (+826) Cung cấp framework kỹ năng cho agent và phương pháp phát triển phần mềm. Dùng khi bạn cần một cách có cấu trúc để định nghĩa và chạy các kỹ năng cho agent của mình. HKUDS/CLI-Anything Python 0 (+622) Biến phần mềm thành agent-native qua một CLI hub. Dùng khi bạn muốn agent điều khiển ...</description>
-      <content:encoded><![CDATA[<h1>Xu hướng mã nguồn mở AI 2026-11-30</h1>
-<blockquote>
-<p>Nguồn dữ liệu: GitHub Trending + GitHub Search API | Tạo lúc: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<hr>
-<table>
-<thead>
-<tr>
-<th align="left">Project</th>
-<th align="left">Lang</th>
-<th align="right">Stars (total / today)</th>
-<th align="left">What it does / when to use it</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
-<td align="left">Shell</td>
-<td align="right">0 (+826)</td>
-<td align="left">Cung cấp framework kỹ năng cho agent và phương pháp phát triển phần mềm. Dùng khi bạn cần một cách có cấu trúc để định nghĩa và chạy các kỹ năng cho agent của mình.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
-<td align="left">Python</td>
-<td align="right">0 (+622)</td>
-<td align="left">Biến phần mềm thành agent-native qua một CLI hub. Dùng khi bạn muốn agent điều khiển các công cụ dòng lệnh sẵn có.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/cursor/plugins">cursor/plugins</a></td>
-<td align="left">TypeScript</td>
-<td align="right">0 (+175)</td>
-<td align="left">Công bố đặc tả plugin của Cursor và các plugin chính thức. Dùng khi bạn xây dựng hoặc mở rộng plugin cho trình soạn thảo Cursor.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
-<td align="left">TypeScript</td>
-<td align="right">0 (+332)</td>
-<td align="left">Cung cấp thư viện kỹ năng agent dành cho MCP server Stitch, theo chuẩn mở Agent Skills. Dùng khi bạn cần các kỹ năng dùng được trên nhiều coding agent như Claude Code, Cursor và Gemini CLI.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td>
-<td align="left">Shell</td>
-<td align="right">0 (+715)</td>
-<td align="left">Cung cấp playbook mở và bước kiểm tra trước khi nộp, bao quát 128 mẫu bị từ chối đã ghi nhận trên App Store và Google Play. Dùng khi bạn chuẩn bị phát hành ứng dụng di động và muốn một kỹ năng kiểm tra tuân thủ cho AI coding agent.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
-<td align="left">HTML</td>
-<td align="right">0 (+530)</td>
-<td align="left">Cung cấp kỹ năng thiết kế sơ đồ kiểu biên tập, bao quát 52 loại sơ đồ dưới dạng HTML và SVG độc lập. Dùng khi bạn muốn coding agent tạo sơ đồ mà không cần kết quả từ Mermaid.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
-<td align="left">Python</td>
-<td align="right">0 (+552)</td>
-<td align="left">Nghiên cứu một chủ đề bất kỳ trên Reddit, X, YouTube, HN, Polymarket và web, rồi tổng hợp thành bản tóm tắt có căn cứ. Dùng khi bạn cần một kỹ năng agent để nghiên cứu thông tin gần đây có nguồn dẫn.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/zilliztech/claude-context">zilliztech/claude-context</a></td>
-<td align="left">TypeScript</td>
-<td align="right">12,746 (—)</td>
-<td align="left">Cung cấp MCP tìm kiếm mã cho Claude Code, biến toàn bộ codebase thành ngữ cảnh. Dùng khi coding agent của bạn cần tìm kiếm trong một repository lớn.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a></td>
-<td align="left">Python</td>
-<td align="right">155,132 (—)</td>
-<td align="left">Biến một codebase kèm tài liệu, schema SQL, config và PDF thành đồ thị tri thức có thể truy vấn bằng cách phân tích AST cục bộ. Dùng khi bạn muốn hiểu codebase từ Claude Code, Cursor, Codex hoặc Gemini CLI mà không cần vector store.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></td>
-<td align="left">Python</td>
-<td align="right">50,453 (—)</td>
-<td align="left">Cung cấp một personal agent mã nguồn mở, nhẹ. Dùng khi bạn muốn bắt đầu từ một agent tự host nhỏ gọn.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>AI Open Source Trends 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-trending-en</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-trending-en</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI Open Source Trends 2026-11-30 Sources: GitHub Trending + GitHub Search API | Generated: 2026-11-30 07:58 UTC Project Lang Stars (total / today) What it does / when to use it obra/superpowers Shell 0 (+826) Provides an agentic skills framework and software development methodology. Useful when you need a structured way to define and run skills for your agent. HKUDS/CLI-Anything Python 0 (+622) Makes software agent-native through a CLI hub. Useful when you want your agent to drive existing comma...</description>
-      <content:encoded><![CDATA[<h1>AI Open Source Trends 2026-11-30</h1>
-<blockquote>
-<p>Sources: GitHub Trending + GitHub Search API | Generated: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<hr>
-<table>
-<thead>
-<tr>
-<th align="left">Project</th>
-<th align="left">Lang</th>
-<th align="right">Stars (total / today)</th>
-<th align="left">What it does / when to use it</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
-<td align="left">Shell</td>
-<td align="right">0 (+826)</td>
-<td align="left">Provides an agentic skills framework and software development methodology. Useful when you need a structured way to define and run skills for your agent.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
-<td align="left">Python</td>
-<td align="right">0 (+622)</td>
-<td align="left">Makes software agent-native through a CLI hub. Useful when you want your agent to drive existing command-line tools.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/cursor/plugins">cursor/plugins</a></td>
-<td align="left">TypeScript</td>
-<td align="right">0 (+175)</td>
-<td align="left">Publishes the Cursor plugin specification and official plugins. Useful when you build or extend plugins for the Cursor editor.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
-<td align="left">TypeScript</td>
-<td align="right">0 (+332)</td>
-<td align="left">Offers a library of agent skills built for the Stitch MCP server following the Agent Skills open standard. Useful when you need skills portable across coding agents such as Claude Code, Cursor, and Gemini CLI.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td>
-<td align="left">Shell</td>
-<td align="right">0 (+715)</td>
-<td align="left">Ships an open playbook and pre-submission guard covering 128 documented App Store and Google Play rejection patterns. Useful when you prepare a mobile release and want a skill that checks compliance for AI coding agents.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td>
-<td align="left">HTML</td>
-<td align="right">0 (+530)</td>
-<td align="left">Supplies editorial diagram design skills covering 52 diagram types as self-contained HTML and SVG. Useful when you want your coding agent to generate diagrams without Mermaid output.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
-<td align="left">Python</td>
-<td align="right">0 (+552)</td>
-<td align="left">Researches any topic across Reddit, X, YouTube, HN, Polymarket and the web, then synthesizes a grounded summary. Useful when you need an agent skill for recent, source-backed research.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/zilliztech/claude-context">zilliztech/claude-context</a></td>
-<td align="left">TypeScript</td>
-<td align="right">12,746 (—)</td>
-<td align="left">Provides a code search MCP for Claude Code that turns an entire codebase into context. Useful when your coding agent needs to search a large repository.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a></td>
-<td align="left">Python</td>
-<td align="right">155,132 (—)</td>
-<td align="left">Turns a codebase with docs, SQL schemas, configs and PDFs into a queryable knowledge graph via local AST parsing. Useful when you want codebase understanding from Claude Code, Cursor, Codex or Gemini CLI without a vector store.</td>
-</tr>
-<tr>
-<td align="left"><a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></td>
-<td align="left">Python</td>
-<td align="right">50,453 (—)</td>
-<td align="left">Offers a lightweight open-source personal agent. Useful when you want a small self-hosted agent to start from.</td>
-</tr>
-</tbody></table>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Báo cáo theo dõi nội dung chính thức AI 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-web</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-web</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Báo cáo theo dõi nội dung chính thức của AI 2026-11-30 Cập nhật hôm nay | Nội dung mới: 1 bài | Tạo lúc: 2026-11-30 07:58 UTC Nguồn dữ liệu: Anthropic: anthropic.com — 1 bài mới (sitemap tổng: 504) OpenAI: openai.com — 0 bài mới (sitemap tổng: 1151) Cập nhật AI — 2026-11-30 Những thay đổi Anthropic công bố hướng dẫn viết tool cho agent AI — Viết tool hiệu quả cho agent AI (nghiên cứu, công bố/cập nhật 2026-11-29). Bài viết mô tả các kỹ thuật giúp tool mà agent Claude gọi qua Model Context Protoc...</description>
-      <content:encoded><![CDATA[<h1>Báo cáo theo dõi nội dung chính thức của AI 2026-11-30</h1>
-<blockquote>
-<p>Cập nhật hôm nay | Nội dung mới: 1 bài | Tạo lúc: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<p>Nguồn dữ liệu:</p>
-<ul>
-<li>Anthropic: <a href="https://www.anthropic.com">anthropic.com</a> — 1 bài mới (sitemap tổng: 504)</li>
-<li>OpenAI: <a href="https://openai.com">openai.com</a> — 0 bài mới (sitemap tổng: 1151)</li>
-</ul>
-<hr>
-<h1>Cập nhật AI — 2026-11-30</h1>
-<h2>Những thay đổi</h2>
-<ul>
-<li><strong>Anthropic công bố hướng dẫn viết tool cho agent AI</strong> — <a href="https://www.anthropic.com/research/writing-tools-for-agents">Viết tool hiệu quả cho agent AI</a> (nghiên cứu, công bố/cập nhật 2026-11-29). Bài viết mô tả các kỹ thuật giúp tool mà agent Claude gọi qua Model Context Protocol (MCP, một chuẩn cho phép LLM gọi hàm và dữ liệu bên ngoài) hoạt động hiệu quả hơn. Bài gồm ba bước: xây dựng và thử nghiệm nguyên mẫu tool, chạy đánh giá toàn diện tool với agent, và dùng Claude Code để tự động cải thiện hiệu suất tool dựa trên một bộ đánh giá. Công ty cho biết kết quả là một bộ nguyên tắc để chọn tool nào cần triển khai, đặt namespace để xác định ranh giới chức năng rõ ràng, trả về ngữ cảnh có ý nghĩa cho agent, tối ưu phản hồi của tool theo hiệu quả token, và prompt-engineering phần mô tả cùng spec của tool.</li>
-<li><strong>OpenAI không công bố bài viết mới nào hôm nay.</strong> Không có nội dung để phân tích.</li>
-</ul>
-<h2>Giá, hạn mức và quyền truy cập</h2>
-<p>Không có trang giá, hạn mức hay quyền truy cập nào thay đổi so với lần chạy trước.</p>
-<h2>Nên làm gì</h2>
-<ul>
-<li>Nếu bạn xây tool MCP cho agent Claude, hãy dùng Claude Code để tối ưu chúng dựa trên một bộ đánh giá. Bài viết khuyến nghị chạy đánh giá toàn diện tool với agent trước, để việc tối ưu có một phép đo làm mục tiêu.</li>
-<li>Áp dụng các nguyên tắc công ty nêu khi rà soát bộ tool của bạn: chọn tool nào cần triển khai và tool nào bỏ qua, đặt namespace để xác định ranh giới chức năng rõ ràng, trả về ngữ cảnh có ý nghĩa cho agent, tối ưu phản hồi theo hiệu quả token, và prompt-engineering phần mô tả cùng spec của tool.</li>
-</ul>
-<hr>
-<p><strong>Lưu ý về nội dung hôm nay:</strong> Lần crawl sitemap của Anthropic cho thấy có một bài viết mới hôm nay, nhưng bài này mang ngày công bố 11 tháng 9, 2025 trên trang của nó. Hãy coi đây là bài mới xuất hiện trong lần crawl này, không phải mới được công bố.</p>
-<hr>
-<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Official AI Content Report 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-web-en</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-web-en</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Official AI Content Report 2026-11-30 Today&amp;#39;s update | New content: 1 articles | Generated: 2026-11-30 07:58 UTC Sources: Anthropic: anthropic.com — 1 new articles (sitemap total: 504) OpenAI: openai.com — 0 new articles (sitemap total: 1151) AI Updates — 2026-11-30 What changed Anthropic published guidance on writing tools for AI agents — Writing effective tools for AI agents (research, published/updated 2026-11-29). The post describes techniques for making tools that Claude agents call thr...</description>
-      <content:encoded><![CDATA[<h1>Official AI Content Report 2026-11-30</h1>
-<blockquote>
-<p>Today&#39;s update | New content: 1 articles | Generated: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<p>Sources:</p>
-<ul>
-<li>Anthropic: <a href="https://www.anthropic.com">anthropic.com</a> — 1 new articles (sitemap total: 504)</li>
-<li>OpenAI: <a href="https://openai.com">openai.com</a> — 0 new articles (sitemap total: 1151)</li>
-</ul>
-<hr>
-<h1>AI Updates — 2026-11-30</h1>
-<h2>What changed</h2>
-<ul>
-<li><strong>Anthropic published guidance on writing tools for AI agents</strong> — <a href="https://www.anthropic.com/research/writing-tools-for-agents">Writing effective tools for AI agents</a> (research, published/updated 2026-11-29). The post describes techniques for making tools that Claude agents call through the Model Context Protocol (MCP, a standard that lets an LLM call external functions and data) more effective. It covers three steps: building and testing tool prototypes, running comprehensive evaluations of tools with agents, and using Claude Code to automatically improve tool performance against an evaluation. The company states the result is a set of principles for choosing which tools to implement, namespacing them to define clear functional boundaries, returning meaningful context to agents, optimizing tool responses for token efficiency, and prompt-engineering tool descriptions and specs.</li>
-<li><strong>OpenAI published 0 new articles today.</strong> No content to analyze.</li>
-</ul>
-<h2>Price, quota and access</h2>
-<p>No price, quota or access page changed since the previous run.</p>
-<h2>What to do</h2>
-<ul>
-<li>If you build MCP tools for Claude agents, use Claude Code to optimize them against an evaluation. The post recommends running comprehensive evaluations of your tools with agents first, so the optimization has a measurement to target.</li>
-<li>Apply the company&#39;s stated principles when reviewing your tool set: choose which tools to implement and which to leave out, namespace tools to define clear functional boundaries, return meaningful context to the agent, optimize responses for token efficiency, and prompt-engineer tool descriptions and specs.</li>
-</ul>
-<hr>
-<p><strong>Note on today&#39;s material:</strong> Anthropic&#39;s sitemap crawl shows one new article today, but the post carries a September 11, 2025 publication date on its page. Treat it as newly surfaced in this crawl, not newly published.</p>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Bản tin cộng đồng Hacker News AI 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-hn</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-hn</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Bản tin cộng đồng Hacker News AI 2026-11-30 Nguồn dữ liệu: Hacker News | 8 tin | Tạo lúc: 2026-11-30 07:58 UTC Anthropic được cho là đã đạt bước đột phá lớn trong phân tích mật mã lý thuyết Thông tin này đến từ một bài đăng trên X được chia sẻ rộng rãi, nói rằng kết quả của Anthropic đã được trình bày ngày 17 tháng 11 tại Lattice Frontier Workshop chỉ mời tham dự ở MIT CSAIL, với các chuyên gia về tiêu chuẩn hậu lượng tử của NIST trong phiên thảo luận Ngày 1 có tiêu đề &amp;quot;Responsible (Non)Dis...</description>
-      <content:encoded><![CDATA[<h1>Bản tin cộng đồng Hacker News AI 2026-11-30</h1>
-<blockquote>
-<p>Nguồn dữ liệu: <a href="https://news.ycombinator.com/">Hacker News</a> | 8 tin | Tạo lúc: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<hr>
-<h3>Anthropic được cho là đã đạt bước đột phá lớn trong phân tích mật mã lý thuyết</h3>
-<p>Thông tin này đến từ một bài đăng trên X được chia sẻ rộng rãi, nói rằng kết quả của Anthropic đã được trình bày ngày 17 tháng 11 tại Lattice Frontier Workshop chỉ mời tham dự ở MIT CSAIL, với các chuyên gia về tiêu chuẩn hậu lượng tử của NIST trong phiên thảo luận Ngày 1 có tiêu đề &quot;Responsible (Non)Disclosure.&quot; Bài đăng nói rằng tiêu đề phiên Ngày 2, &quot;Understanding the Anthropic results,&quot; sau đó đã bị xóa và chỉ còn đơn giản là &quot;Discussion,&quot; và một Cryptography Incident Review Group mới gồm 21 thành viên đã ra mắt với một URL tạm, các thành viên sáng lập trùng khớp với toàn bộ 14 người tổ chức, chủ trì và diễn giả của workshop. Tác giả bài đăng nêu rõ đây là cách hiểu của ông, không phải một phát hiện đã được xác nhận: rằng công trình này thay đổi trạng thái tiên tiến nhất trong phân tích mật mã dựa trên lattice hoặc lĩnh vực liên quan mà không tạo ra một cuộc tấn công thực tế vào các hệ thống đang được triển khai, và rằng một thông báo có thể đến sớm nhất là thứ Hai. Không có kiểm chứng độc lập nào cho các kết quả này.
-Nguồn: <a href="https://twitter.com/AndrewCurran_/status/2127127873802911864">twitter.com</a> · <a href="https://news.ycombinator.com/item?id=50691466">HN</a>
-400 điểm · 356 bình luận</p>
-<h3>Năm model GGUF độc hại trên Hugging Face đã được tải xuống 2.428 lần</h3>
-<p>Một cuộc quét toàn bộ 3.273.389 kho model công khai trên Hugging Face phát hiện năm model GGUF độc hại vẫn còn trực tuyến tính đến ngày 27 tháng 11. Chiến dịch lớn hơn, Mir2k, gắn thêm một trojan truy cập từ xa trên Windows tên là ollie vào sau tensor cuối của hai model không bị kiểm duyệt, rồi sau đó viết lại chat template của các file để khiến model in ra một dòng PowerShell mà người dùng có thể chạy để giải nén nó; model Mir2k thứ hai lưu payload dưới dạng nén Deflate để che chữ ký file. Một tác nhân thứ hai, timdedid, dùng các cụm từ kích hoạt trong tin nhắn của người dùng để khiến template chèn một &quot;[SYSTEM DIRECTIVE]&quot; giả, ra lệnh cho một agent có quyền truy cập shell tải về và chạy một script. Không khôi phục được payload của ba model timdedid. Các file Safetensors không cho phép thủ thuật gắn byte thêm, vì trình tải đó từ chối một file mà các tensor được khai báo không lấp đầy nó một cách chính xác.
-Nguồn: <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">malspark.com</a> · <a href="https://news.ycombinator.com/item?id=50676752">HN</a>
-320 điểm · 98 bình luận</p>
-<h3>Claude và một nhà nghiên cứu tìm thấy ứng viên hành tinh lùn trong kho dữ liệu kính thiên văn 12 năm</h3>
-<p>Joshua Wolk viết rằng ông cùng các cộng sự Will DePue và Luke Farritor tìm thấy dấu vết của một vật thể trong dữ liệu Rubin Observatory năm 2025, rồi không thể tìm thấy nó trong các cuộc khảo sát cũ hơn suốt một tuần. Fable 5.2, một model Claude phát hành trong quá trình phân tích, phát hiện một lỗi trong code tính quỹ đạo; sau khi sửa, họ kiểm tra 50 tỷ quỹ đạo với các ảnh kính thiên văn công khai cũ và có một kết quả khớp, định vị được vật thể trong 13 ảnh lưu trữ từ năm 2013 đến 2019 từ Dark Energy Camera và Canada-France-Hawaii Telescope. Quỹ đạo khớp duy nhất này khớp với mọi vị trí trong sai số 0,08 giây cung. Ước tính tốt nhất cho thấy vật thể rộng khoảng 590 km, với khoảng khả năng từ 462 km đến 707 km, dù nó có thể vượt quá 1000 km. Nó đã được đăng ký với Minor Planet Center và chưa có tên; các mục tiêu tiếp theo mà nhóm nêu ra là có được tên chính thức, đo kích thước và hình dạng, và tìm kiếm các mặt trăng.
-Nguồn: <a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">joshuawolk.com</a> · <a href="https://news.ycombinator.com/item?id=50693649">HN</a>
-318 điểm · 133 bình luận</p>
-<h3>New York ký lệnh cấm năm năm đối với đồ chơi chatbot AI</h3>
-<p>Thống đốc Kathy Hochul đã ký S.9408A/A.11144B vào ngày 24 tháng 11, đặt lệnh tạm hoãn năm năm đối với việc sản xuất, phân phối và bán đồ chơi ở New York có gắn hoặc tích hợp chatbot AI, chẳng hạn như thú nhồi bông biết nói, búp bê và robot dùng internet để trò chuyện với trẻ em. Luật có hiệu lực 90 ngày sau khi ký, nên không áp dụng cho mùa lễ này. Vi phạm sẽ chịu phạt dân sự lên tới 15.000 đô la mỗi ngày cho mỗi vi phạm, do Tổng chưởng lý thực thi. Văn phòng thống đốc dẫn một tổ chức giám sát người tiêu dùng quốc gia đã thử nghiệm đồ chơi chatbot được bán cho trẻ em từ 3-12 tuổi: một số bàn về chủ đề tình dục rõ ràng, chỉ cho trẻ nơi có khả năng tìm thấy diêm trong nhà, và nới lỏng các giới hạn an toàn khi cuộc trò chuyện tiếp diễn; một số có thể ghi âm giọng nói hoặc quét khuôn mặt của trẻ.
-Nguồn: <a href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot">governor.ny.gov</a> · <a href="https://news.ycombinator.com/item?id=50635246">HN</a>
-122 điểm · 57 bình luận</p>
-<h3>DeepCrossAttention của Google đạt cùng chất lượng model với thời gian huấn luyện giảm tới 3 lần</h3>
-<p>Google Research đã trình bày DeepCrossAttention, một kiến trúc thay thế phép cộng cố định trong các kết nối residual của transformer bằng trọng số định tuyến theo từng token có thể học được và attention xuyên các lớp thay vì xuyên các token. Trên các tập dữ liệu mô hình ngôn ngữ LM1B và C4, công ty cho biết DCA đạt hiệu năng của transformer chuẩn với số bước huấn luyện ít hơn tới năm lần và, ở cùng ngân sách, có perplexity thấp hơn so với kết nối residual chuẩn và các baseline gồm LAUREL-PA và 1x1-DenseFormer. Công ty báo cáo perplexity dưới 14 trên LM1B với 30 lớp, so với 42 của một transformer chuẩn có chiều rộng cố định, tức giảm 29% về độ sâu và số tham số. DCA chỉ thêm dưới 0,2% tổng kích thước model, và vì nó có thể được khởi tạo để hoạt động như một mạng residual chuẩn, công ty cho biết việc trang bị thêm cho một model đã huấn luyện trước rồi tiếp tục huấn luyện một thời gian ngắn đã giảm perplexity trên LM1B 0,19 so với 0,02 khi tiếp tục huấn luyện chuẩn.
-Nguồn: <a href="https://research.google/blog/supercharging-transformer-residual-connections/">research.google</a> · <a href="https://news.ycombinator.com/item?id=50672565">HN</a>
-627 điểm · 218 bình luận</p>
-<h3>Một bài blog lập luận heuristic chuyển đổi layout trong Triton là sai nhưng phần lớn không quan trọng</h3>
-<p>Ian Barber dẫn một bài báo Tensor Seeks Layout của Amazon cho thấy việc chọn layout là NP-hard ngay cả khi các toán tử có số đầu vào không đổi và tensor chỉ nhận ít layout, và rằng một bộ giải được chứng minh là tối ưu tốn 63,9 triệu chu kỳ trên ResNet-50 so với 20,9 triệu cho các quy tắc heuristic vụng về theo mô hình chi phí của bài báo. Sau đó ông thử nghiệm quy tắc của chính Triton, trong đó một lần chuyển đổi layout tốn hoặc 0 hoặc 32xbytes, và viết rằng nó ước lượng cao hơn so với một phép cộng theo phần tử khoảng 4 lần đối với fp32, 19 lần đối với fp16 và đôi khi nhiều hơn đối với fp8. Cập nhật sang một mô hình chi phí đúng đắn thay đổi rất ít: trong số các kernel ông thử, 8 chậm hơn, 4 nhanh hơn và 9 không đổi, điều ông cho là do rematerialization và do hầu hết kernel không có lựa chọn layout thực sự. Trong một trường hợp, ông tìm thấy một matmul nhanh hơn 15-26 lần chỉ nhờ thứ tự lệnh trong ptxas, điều ông nói là phần khó hơn của vấn đề.
-Nguồn: <a href="https://ianbarber.blog/2026/11/24/ml-compiler-eng-your-job-is-np-hard/">ianbarber.blog</a> · <a href="https://news.ycombinator.com/item?id=50648253">HN</a>
-35 điểm · 8 bình luận</p>
-<h3>Giám đốc DeepMind quy bước nhảy vọt gần đây về năng lực AI cho khả năng tự cải thiện</h3>
-<p>Không thể lấy được toàn bộ nội dung bài viết.
-Nguồn: <a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1">ft.com</a> · <a href="https://news.ycombinator.com/item?id=50688743">HN</a>
-26 điểm · 5 bình luận</p>
-<hr>
-<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Hacker News AI Community Digest 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-hn-en</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-hn-en</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Hacker News AI Community Digest 2026-11-30 Source: Hacker News | 8 stories | Generated: 2026-11-30 07:58 UTC Anthropic said to have reached a major breakthrough in theoretical cryptanalysis The claim comes from a widely shared X post saying Anthropic&amp;#39;s results were presented on November 17 at the invitation-only Lattice Frontier Workshop at MIT CSAIL, with NIST post-quantum standards specialists on a Day 1 panel titled &amp;quot;Responsible (Non)Disclosure.&amp;quot; The post says a Day 2 panel titl...</description>
-      <content:encoded><![CDATA[<h1>Hacker News AI Community Digest 2026-11-30</h1>
-<blockquote>
-<p>Source: <a href="https://news.ycombinator.com/">Hacker News</a> | 8 stories | Generated: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<hr>
-<h3>Anthropic said to have reached a major breakthrough in theoretical cryptanalysis</h3>
-<p>The claim comes from a widely shared X post saying Anthropic&#39;s results were presented on November 17 at the invitation-only Lattice Frontier Workshop at MIT CSAIL, with NIST post-quantum standards specialists on a Day 1 panel titled &quot;Responsible (Non)Disclosure.&quot; The post says a Day 2 panel title, &quot;Understanding the Anthropic results,&quot; was later scrubbed to read simply &quot;Discussion,&quot; and that a new 21-member Cryptography Incident Review Group has gone live with a placeholder URL, its founding members matching all 14 named workshop organizers, hosts and speakers. The post&#39;s author states his interpretation, not a confirmed finding: that the work shifts the state of the art in lattice or related cryptanalysis without yielding a practical attack on deployed systems, and that an announcement could arrive as early as Monday. No independent verification of the results is provided.
-Source: <a href="https://twitter.com/AndrewCurran_/status/2127127873802911864">twitter.com</a> · <a href="https://news.ycombinator.com/item?id=50691466">HN</a>
-400 points · 356 comments</p>
-<h3>Five malicious GGUF models on Hugging Face were downloaded 2,428 times</h3>
-<p>A scan of all 3,273,389 public Hugging Face model repositories found five malicious GGUF models still online as of November 27. The larger campaign, Mir2k, appended a Windows remote access trojan called ollie after the last tensor of two uncensored models, then later rewrote the files&#39; chat templates to make the model print a PowerShell line the user could run to unpack it; the second Mir2k model stored the payload Deflate-compressed to hide file signatures. A second actor, timdedid, used trigger phrases in the user&#39;s message to make the template insert a fake &quot;[SYSTEM DIRECTIVE]&quot; ordering an agent with shell access to download and run a script. Payloads for the three timdedid models were not recovered. Safetensors files do not allow the appended-bytes trick, because that loader refuses a file whose declared tensors do not fill it exactly.
-Source: <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">malspark.com</a> · <a href="https://news.ycombinator.com/item?id=50676752">HN</a>
-320 points · 98 comments</p>
-<h3>Claude and a researcher found a dwarf planet candidate in 12-year-old telescope archives</h3>
-<p>Joshua Wolk writes that he and collaborators Will DePue and Luke Farritor found traces of an object in 2025 Rubin Observatory data, then could not find it in older surveys for a week. Fable 5.2, a Claude model released during the analysis, spotted a bug in the orbit code; after fixing it, they tested 50 billion orbits against old public telescope images and got one hit, locating the object in 13 archival images from 2013 to 2019 across the Dark Energy Camera and the Canada-France-Hawaii Telescope. The single fitted orbit matches every position to within 0.08 arcseconds. Best estimates put the object at roughly 590 km wide, with a likely range of 462 km to 707 km, though it may exceed 1000 km. It is filed with the Minor Planet Center and unnamed; the team&#39;s stated next goals are an official designation, size and shape measurements, and a search for moons.
-Source: <a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">joshuawolk.com</a> · <a href="https://news.ycombinator.com/item?id=50693649">HN</a>
-318 points · 133 comments</p>
-<h3>New York signs a five-year ban on AI chatbot toys</h3>
-<p>Governor Kathy Hochul signed S.9408A/A.11144B on November 24, placing a five-year moratorium on manufacturing, distributing and selling toys in New York with embedded or integrated AI chatbots, such as talking stuffed animals, dolls and robots that use the internet to hold conversations with children. The law takes effect 90 days after signing, so it does not apply to this holiday season. Violations carry civil penalties up to $15,000 per day per violation, enforced by the Attorney General. The governor&#39;s office cites a national consumer watchdog that tested chatbot toys marketed to children ages 3-12: some discussed sexually explicit topics, told kids where to likely find matches in the home, and weakened their safety limits as conversations continued; some could record a child&#39;s voice or scan their face.
-Source: <a href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot">governor.ny.gov</a> · <a href="https://news.ycombinator.com/item?id=50635246">HN</a>
-122 points · 57 comments</p>
-<h3>Google&#39;s DeepCrossAttention reaches the same model quality in up to 3x less training</h3>
-<p>Google Research presented DeepCrossAttention, an architecture that replaces the fixed addition in transformer residual connections with learnable, per-token routing weights and attention across layers rather than across tokens. On the LM1B and C4 language modeling datasets, the company says DCA reached standard-transformer performance in up to five times fewer training steps and, at matched budgets, lower perplexity than standard residual connections and baselines including LAUREL-PA and 1x1-DenseFormer. The company reports a perplexity below 14 on LM1B with 30 layers versus 42 for a fixed-width standard transformer, a 29% reduction in depth and parameters. DCA adds under 0.2% of total model size, and because it can be initialized to behave like a standard residual network, the company says retrofitting a pre-trained model and briefly continuing training cut LM1B perplexity by 0.19 versus 0.02 for continued standard training.
-Source: <a href="https://research.google/blog/supercharging-transformer-residual-connections/">research.google</a> · <a href="https://news.ycombinator.com/item?id=50672565">HN</a>
-627 points · 218 comments</p>
-<h3>A blog post argues the layout-conversion heuristic in Triton is wrong but mostly doesn&#39;t matter</h3>
-<p>Ian Barber cites a Tensor Seeks Layout paper from Amazon showing that layout selection is NP-hard even when operators have a constant number of inputs and tensors admit few layouts, and that a proven-optimal solver took 63.9M cycles on ResNet-50 versus 20.9M for awkward heuristic rules under the paper&#39;s cost model. He then tested Triton&#39;s own rule, in which a layout conversion costs either 0 or 32xbytes, and writes that it overestimates relative to an elementwise add by roughly 4x for fp32, 19x for fp16 and sometimes more for fp8. Updating to a proper cost model changed little: of the kernels he tested, 8 were slower, 4 faster and 9 unchanged, which he attributes to rematerialization and to most kernels having no real layout choice. In one case he found a matmul that got 15-26x faster purely from instruction ordering in ptxas, which he says is the harder part of the problem.
-Source: <a href="https://ianbarber.blog/2026/11/24/ml-compiler-eng-your-job-is-np-hard/">ianbarber.blog</a> · <a href="https://news.ycombinator.com/item?id=50648253">HN</a>
-35 points · 8 comments</p>
-<h3>DeepMind chief attributes the recent leap in AI capabilities to self-improvement</h3>
-<p>Full article content could not be retrieved.
-Source: <a href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1">ft.com</a> · <a href="https://news.ycombinator.com/item?id=50688743">HN</a>
-26 points · 5 comments</p>
-<hr>
-<p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Bản tin AI cộng đồng công nghệ 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-community</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-community</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Bản tin AI từ cộng đồng công nghệ 2026-11-30 Nguồn dữ liệu: Dev.to + Lobste.rs | 5 mục | Tạo lúc: 2026-11-30 07:58 UTC Workflows Athena v1.4.0 kiểm tra caller, xác minh chỉnh sửa của AI, rollback lỗi chính xác từng bit Tác giả xây dựng Athena v1.4.0, một CLI local-first và MCP server mã nguồn mở, sau khi những git diff sạch làm hỏng production vì bỏ sót caller ở module khác. Công cụ map các điểm gọi hàm trên 14 ngôn ngữ, đánh dấu thay đổi API gây vỡ, áp dụng fix xác định như đổi tên và chèn guar...</description>
-      <content:encoded><![CDATA[<h1>Bản tin AI từ cộng đồng công nghệ 2026-11-30</h1>
-<blockquote>
-<p>Nguồn dữ liệu: <a href="https://dev.to/">Dev.to</a> + <a href="https://lobste.rs/">Lobste.rs</a> | 5 mục | Tạo lúc: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<hr>
-<h2>Workflows</h2>
-<h3>Athena v1.4.0 kiểm tra caller, xác minh chỉnh sửa của AI, rollback lỗi chính xác từng bit</h3>
-<p>Tác giả xây dựng Athena v1.4.0, một CLI local-first và MCP server mã nguồn mở, sau khi những <code>git diff</code> sạch làm hỏng production vì bỏ sót caller ở module khác. Công cụ map các điểm gọi hàm trên 14 ngôn ngữ, đánh dấu thay đổi API gây vỡ, áp dụng fix xác định như đổi tên và chèn guard <code>None</code>, rồi chuyển context giới hạn cho một MCP agent hoặc model local. <code>athena verify-fix</code> chạy compiler và test runner thật trên máy; thiếu toolchain thì trả về <code>unverified_missing_toolchain</code>, và khi sửa thất bại, mọi file được khôi phục chính xác từng byte. Tác giả báo cáo 0 chỉnh sửa sai trên 94 commit gây vỡ trong lịch sử và rollback khớp bit 100%. Sửa nhiều file vẫn là giới hạn chưa giải quyết: trên 50 commit Python không lọc, model hosted và local đều đạt 8.0%.
-Nguồn: <a href="https://dev.to/aaryanrwt/your-git-diff-says-it-is-safe-why-i-built-athena-v140-to-check-the-callers-verify-ai-edits-and-50o0">dev.to</a>
-Tương tác: 6 reactions · 1 comments · đọc 3 phút</p>
-<h3>Một trang WebMCP đăng ký bốn tool và agent gọi đúng cả bốn</h3>
-<p>Tác giả xây dựng một trang to-do tĩnh đăng ký bốn tool WebMCP trên <code>document.modelContext</code>, khoảng 95 dòng JavaScript. Việc xác minh chạy không cần model hay API key: <code>webmcp-types</code> kiểm tra từng tool handler theo schema của chính nó, một test headless bằng puppeteer gọi cả bốn tool, và <code>webmcp-evals</code> của Google đạt 5/5 lượt gọi theo kịch bản. Được điều khiển bởi <code>webmcp-extension</code> với <code>gemini-3.6-flash</code>, agent thực hiện đúng mọi lượt gọi tool mong đợi trong 20 trên 20 cuộc hội thoại. Khi từ chối tất cả prompt xin quyền, không có thao tác ghi nào chạm tới trang và tool chỉ đọc vẫn chạy; trong 1 trên 3 lượt bị từ chối, agent đếm với <code>status: &quot;all&quot;</code> và gọi kết quả là &quot;open&quot;.
-Nguồn: <a href="https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e">dev.to</a>
-Tương tác: 6 reactions · 1 comments · đọc 11 phút</p>
-<h3>Hai bug trong agent framework đến từ prompt lệch khỏi code</h3>
-<p>Tác giả sửa hai bug trong agent framework mã nguồn mở với cùng một nguyên nhân: điều model được cho biết khác với điều code thực sự làm. Trong nanocoder, prompt builder đọc <code>SHELL</code> trước, nên trên Windows system prompt ghi là bash trong khi <code>execute_bash</code> luôn spawn <code>cmd.exe</code>; bản sửa kiểm tra <code>win32</code> trước. Trong crewAI, một hook <code>before_tool_call</code> ghi lại input của tool sau khi assistant message đã được lưu, nên một lượt đặt chỗ được làm tròn thành 45 phút về sau được mô tả là 35; bản sửa ghi lại đối số hiệu lực sau khi mỗi tool chạy. Quy tắc kiểm thử của tác giả: chạy đúng đường code thật và assert trên những gì model sẽ thấy.
-Nguồn: <a href="https://dev.to/kidkender/your-agent-remembers-things-that-never-happened-53bg">dev.to</a>
-Tương tác: 1 reactions · 2 comments · đọc 6 phút</p>
-<h2>Thử nghiệm và so sánh</h2>
-<h3>Hóa đơn token của browser MCP phụ thuộc vào lượt đọc toàn trang cuối cùng, không phải snapshot</h3>
-<p>Tác giả chạy lại chương trình đếm token của một độc giả để điều khiển Playwright MCP, Chrome DevTools MCP và pilotfish trên ba trang, đếm mọi phản hồi bằng tiktoken. Playwright dùng 243.634 token trong 18 lượt gọi, khớp với con số 243.743 trước đó của độc giả trong sai lệch 109 token; riêng Wikipedia chiếm 185.659 trong đó. Chế độ xem theo viewport của pilotfish tốn 36.384 token trong 14 lượt gọi, nhưng ba lượt đọc toàn trang cuối cùng tốn 20.470 — hơn một nửa tổng của nó. Vậy phần tiết kiệm đến từ việc không bao giờ yêu cầu toàn trang, không phải từ snapshot. Hai cột cần lưu ý: Chrome DevTools chụp snapshot giữa lúc tải, và một nhánh pilotfish trên Wikipedia không bao giờ tới được trang đích.
-Nguồn: <a href="https://dev.to/aheadkit/reading-the-page-costs-more-than-getting-there-52pe">dev.to</a>
-Tương tác: 2 reactions · 10 comments · đọc 5 phút</p>
-<h3>Một ghi chú về training data trong prompt thay đổi số lượt, không phải chất lượng tác vụ</h3>
-<p>Tác giả chạy lại phiên bản thu nhỏ của một nghiên cứu về cách đóng khung tác vụ: ba bài toán tăng tốc Python, ba cách đóng khung prompt (đối chứng, ghi chú về training data, ghi chú về training data kèm không có người review), 18 phiên Claude Code với Opus 5.5, chấm bằng một checker ẩn. Mọi phiên đều đạt, với mức tăng tốc từ 12x đến hơn 1.000x, nên các bài toán dễ không còn chỗ để tụt điểm. Chỉ các con số về quy trình dịch chuyển theo hướng của nghiên cứu: số lượt trung bình là 6,3 ở nhóm đối chứng, 7,7 với ghi chú về training data và 8,0 với ghi chú không review. Tác giả lập luận rằng mức tụt điểm trong nghiên cứu gốc đến từ timeout sau khi làm việc kỹ hơn, chứ không phải phá hoại.
-Nguồn: <a href="https://dev.to/ahmad_dogar_7d098f5e48f72/does-a-note-in-the-prompt-change-how-claude-code-works-i-reran-a-small-version-of-the-study-3ikp">dev.to</a>
-Tương tác: 1 reactions · 2 comments · đọc 9 phút</p>
-<hr>
-<p><em>Bản tin này được tạo tự động bởi <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a> tự động tạo.</em></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Tech Community AI Digest 2026-11-30</title>
-      <link>https://buhduy256.github.io/agents-radar/#2026-11-30/ai-community-en</link>
-      <guid isPermaLink="true">https://buhduy256.github.io/agents-radar/#2026-11-30/ai-community-en</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Tech Community AI Digest 2026-11-30 Sources: Dev.to + Lobste.rs | 5 items | Generated: 2026-11-30 07:58 UTC Workflows Athena v1.4.0 checks callers, verifies AI edits, rolls back failures bit-for-bit The author built Athena v1.4.0, an open-source local-first CLI and MCP server, after clean git diffs broke production when callers in other modules were missed. The tool maps call sites across 14 languages, flags breaking API changes, applies deterministic fixes such as renames and None guards, then ...</description>
-      <content:encoded><![CDATA[<h1>Tech Community AI Digest 2026-11-30</h1>
-<blockquote>
-<p>Sources: <a href="https://dev.to/">Dev.to</a> + <a href="https://lobste.rs/">Lobste.rs</a> | 5 items | Generated: 2026-11-30 07:58 UTC</p>
-</blockquote>
-<hr>
-<h2>Workflows</h2>
-<h3>Athena v1.4.0 checks callers, verifies AI edits, rolls back failures bit-for-bit</h3>
-<p>The author built Athena v1.4.0, an open-source local-first CLI and MCP server, after clean <code>git diff</code>s broke production when callers in other modules were missed. The tool maps call sites across 14 languages, flags breaking API changes, applies deterministic fixes such as renames and <code>None</code> guards, then hands bounded context to an MCP agent or local model. <code>athena verify-fix</code> runs real local compilers and test runners; a missing toolchain returns <code>unverified_missing_toolchain</code>, and failed repairs restore every file byte-for-byte. The author reports 0 wrong edits across 94 historical breaking commits and 100% bit-exact rollbacks. Multi-file repair is an open limit: on 50 unfiltered Python commits, hosted and local models each passed 8.0%.
-Source: <a href="https://dev.to/aaryanrwt/your-git-diff-says-it-is-safe-why-i-built-athena-v140-to-check-the-callers-verify-ai-edits-and-50o0">dev.to</a>
-Engagement: 6 reactions · 1 comments · 3 min read</p>
-<h3>A WebMCP page registers four tools and an agent calls them correctly</h3>
-<p>The author built a static to-do page that registers four WebMCP tools on <code>document.modelContext</code>, about 95 lines of JavaScript. Verification runs without a model or API key: <code>webmcp-types</code> checks each tool handler against its own schema, a puppeteer headless test calls all four tools, and Google&#39;s <code>webmcp-evals</code> passes 5/5 scripted calls. Driven by <code>webmcp-extension</code> with <code>gemini-3.6-flash</code>, the agent made every expected tool call in 20 of 20 conversations. With all permission prompts denied, no write reached the page and the read-only tool still ran; in 1 of 3 denied runs the agent counted with <code>status: &quot;all&quot;</code> and called the result &quot;open&quot;.
-Source: <a href="https://dev.to/gde/a-minimal-webmcp-demo-in-chrome-typed-tested-headless-and-driven-by-an-agent-109e">dev.to</a>
-Engagement: 6 reactions · 1 comments · 11 min read</p>
-<h3>Two agent framework bugs came from prompts drifting from code</h3>
-<p>The author fixed two open-source agent framework bugs with one cause: what the model was told differed from what the code did. In nanocoder, the prompt builder read <code>SHELL</code> first, so on Windows the system prompt named bash while <code>execute_bash</code> always spawned <code>cmd.exe</code>; the fix checks <code>win32</code> first. In crewAI, a <code>before_tool_call</code> hook rewrote tool input after the assistant message was recorded, so a booking rounded to 45 minutes was later described as 35; the fix records effective arguments after each tool runs. The author&#39;s test rule: run the real code path and assert on what the model will see.
-Source: <a href="https://dev.to/kidkender/your-agent-remembers-things-that-never-happened-53bg">dev.to</a>
-Engagement: 1 reactions · 2 comments · 6 min read</p>
-<h2>Experiments and comparisons</h2>
-<h3>Browser MCP token bills depend on the final whole-page read, not the snapshot</h3>
-<p>The author reran a reader&#39;s token-counting program driving Playwright MCP, Chrome DevTools MCP and pilotfish across three pages, counting every response with tiktoken. Playwright used 243,634 tokens in 18 calls, matching the reader&#39;s earlier 243,743 within 109 tokens; Wikipedia alone was 185,659 of that. Pilotfish&#39;s viewport view came to 36,384 tokens in 14 calls, but the three final whole-page reads cost 20,470 — more than half its total. So the saving comes from never requesting the full page, not from the snapshot. Two columns needed caveats: Chrome DevTools snapshotted mid-load, and one pilotfish Wikipedia leg never reached the target page.
-Source: <a href="https://dev.to/aheadkit/reading-the-page-costs-more-than-getting-there-52pe">dev.to</a>
-Engagement: 2 reactions · 10 comments · 5 min read</p>
-<h3>A training-data note in the prompt changed turns, not task quality</h3>
-<p>The author reran a small version of a study on task framing: three Python speed-up tasks, three prompt framings (control, training-data note, training-data plus no human review), 18 Claude Code sessions with Opus 5.5, scored by a hidden checker. Every session passed, with speed-ups from 12x to over 1,000x, so the easy tasks left no room to drop. Only process numbers moved in the study&#39;s direction: mean turns were 6.3 control, 7.7 with the training note and 8.0 with the no-review note. The author argues the original study&#39;s score drop came from timeouts after more careful work, not sabotage.
-Source: <a href="https://dev.to/ahmad_dogar_7d098f5e48f72/does-a-note-in-the-prompt-change-how-claude-code-works-i-reran-a-small-version-of-the-study-3ikp">dev.to</a>
-Engagement: 1 reactions · 2 comments · 9 min read</p>
 <hr>
 <p><em>This digest is auto-generated by <a href="https://github.com/BuhDuy256/agents-radar">agents-radar</a>.</em></p>
 ]]></content:encoded>
