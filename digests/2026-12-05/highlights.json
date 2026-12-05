@@ -1,0 +1,46 @@
+{
+  "vi": {
+    "ai-cli": [
+      "Claude Code v2.1.337 phát hành lệnh /plugin install phía terminal từ địa chỉ git",
+      "Chế độ JSON của Pi giờ thoát với mã 1 khi stopReason của agent là error",
+      "Qwen Code nightly v0.29.4-nightly bổ sung thiết kế trình quét phiên bằng Rust"
+    ],
+    "ai-trending": [
+      "mattpocock/skills tăng 694 sao hôm nay, phát hành các skill từ thư mục .agents của tác giả",
+      "ChromeDevTools/chrome-devtools-mcp tăng 158 sao, mở Chrome DevTools cho agent qua MCP"
+    ],
+    "ai-web": [
+      "Anthropic công bố đề xuất mở về việc điều chỉnh tốc độ phát triển mô hình tiên phong dựa trên đường cong mất mát tiền huấn luyện"
+    ],
+    "ai-hn": [
+      "MiniMax-M4 ra mắt dưới dạng MoE trọng số mở 2,74T tham số với ngữ cảnh 1 triệu token",
+      "Anthropic lập luận mất mát tiền huấn luyện một mình không thể điều chỉnh tốc độ tiên phong, dẫn chứng mất mát gần như giống nhau giữa Claude 3.5-3.7"
+    ],
+    "ai-community": [
+      "Tác giả xây dựng tiện ích VS Code điều khiển chatbot miễn phí như coding agent qua clipboard",
+      "Bốn thói quen giảm lãng phí token trong phiên Claude Code, giữ CLAUDE.md toàn cục gần 200 dòng"
+    ]
+  },
+  "en": {
+    "ai-cli": [
+      "Claude Code v2.1.337 ships terminal-side /plugin install from a git address",
+      "Pi JSON mode now exits 1 when the agent's stopReason is error",
+      "Qwen Code nightly v0.29.4-nightly adds Rust session scanner design"
+    ],
+    "ai-trending": [
+      "mattpocock/skills gains 694 stars today, shipping skills from the author's .agents directory",
+      "ChromeDevTools/chrome-devtools-mcp adds 158 stars, exposing Chrome DevTools to agents via MCP"
+    ],
+    "ai-web": [
+      "Anthropic published an open proposal for pacing frontier model development using pretraining loss curves"
+    ],
+    "ai-hn": [
+      "MiniMax-M4 ships as open-weight 2.74T-parameter MoE with 1M-token context",
+      "Anthropic argues pretraining loss alone cannot pace the frontier, citing near-identical losses across Claude 3.5-3.7"
+    ],
+    "ai-community": [
+      "Author built a VS Code extension that drives free chatbots as coding agents via clipboard",
+      "Four habits to cut token waste in Claude Code sessions, keeping global CLAUDE.md near 200 lines"
+    ]
+  }
+}
